@@ -1,0 +1,76 @@
+{
+  "$schema": "https://formkit.rzt.dev/schema/2020-12/formstudio-form.schema.json",
+  "title": "Contact Us",
+  "identifier": "contact-demo",
+  "description": "Public showcase contact form for screenshots and E2E demos.",
+  "schema": [
+    {
+      "$formkit": "text",
+      "id": "demo_full_name",
+      "name": "full_name",
+      "label": "Full Name",
+      "placeholder": "Jane Doe",
+      "validation": "required",
+      "outerClass": "formstudio-col-6"
+    },
+    {
+      "$formkit": "email",
+      "id": "demo_email",
+      "name": "email",
+      "label": "Email Address",
+      "placeholder": "jane@example.org",
+      "validation": "required|email",
+      "outerClass": "formstudio-col-6"
+    },
+    {
+      "$formkit": "select",
+      "id": "demo_topic",
+      "name": "topic",
+      "label": "Topic",
+      "options": [
+        { "label": "General Inquiry", "value": "general" },
+        { "label": "Product Demo", "value": "demo" },
+        { "label": "Support", "value": "support" }
+      ],
+      "validation": "required"
+    },
+    {
+      "$formkit": "textarea",
+      "id": "demo_message",
+      "name": "message",
+      "label": "Message",
+      "placeholder": "How can we help?",
+      "validation": "required|length:10,2000"
+    },
+    {
+      "$formkit": "checkbox",
+      "id": "demo_consent",
+      "name": "consent",
+      "label": "I agree to the privacy policy.",
+      "validation": "accepted"
+    },
+    {
+      "$formkit": "altcha",
+      "id": "demo_altcha",
+      "name": "altcha",
+      "label": "Spam Protection"
+    }
+  ],
+  "finishers": [
+    {
+      "type": "database",
+      "retentionDays": 30,
+      "encryptPayload": true
+    }
+  ],
+  "styling": {
+    "floatingLabels": false,
+    "labelLayout": "stacked",
+    "density": "comfortable",
+    "radius": "rounded",
+    "surface": "card",
+    "accentColor": "#2563eb",
+    "submitAlign": "right",
+    "submitLabel": "Send Message"
+  }
+}

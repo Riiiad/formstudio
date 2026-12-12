@@ -1,0 +1,46 @@
+<f:layout name="SystemEmail" />
+<f:section name="Title">{headline}</f:section>
+<f:section name="Main">
+    <f:if condition="{introduction}">
+        <p style="margin: 0 0 16px 0; font-size: 16px; line-height: 1.5;"><strong>{introduction}</strong></p>
+    </f:if>
+
+    <f:if condition="{fields}">
+        <f:then>
+            <table width="100%" cellpadding="8" cellspacing="0" border="0" style="border-collapse: collapse; width: 100%; margin: 12px 0 16px 0; border: 1px solid #d1d5db;">
+                <thead>
+                    <tr style="background-color: #f3f4f6; text-align: left;">
+                        <th style="padding: 10px 12px; border-bottom: 1px solid #d1d5db; font-size: 14px; color: #111827; width: 38%;">
+                            <f:if condition="{fieldColumnLabel}">
+                                <f:then>{fieldColumnLabel}</f:then>
+                                <f:else><f:translate key="LLL:EXT:formstudio/Resources/Private/Language/locallang_frontend.xlf:email.column.field" default="Field" /></f:else>
+                            </f:if>
+                        </th>
+                        <th style="padding: 10px 12px; border-bottom: 1px solid #d1d5db; font-size: 14px; color: #111827;">
+                            <f:if condition="{valueColumnLabel}">
+                                <f:then>{valueColumnLabel}</f:then>
+                                <f:else><f:translate key="LLL:EXT:formstudio/Resources/Private/Language/locallang_frontend.xlf:email.column.value" default="Submitted Value" /></f:else>
+                            </f:if>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:for each="{fields}" as="field">
+                        <tr>
+                            <td style="padding: 10px 12px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #1f2937; vertical-align: top;">
+                                {field.label}
+                                <div style="font-size: 11px; font-weight: normal; color: #6b7280;">{field.name}</div>
+                            </td>
+                            <td style="padding: 10px 12px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #111827; vertical-align: top; white-space: pre-wrap;">{field.value}</td>
+                        </tr>
+                    </f:for>
+                </tbody>
+            </table>
+        </f:then>
+        <f:else>
+            <f:if condition="{content}">
+                <pre style="font-family: inherit; white-space: pre-wrap; margin: 0;">{content}</pre>
+            </f:if>
+        </f:else>
+    </f:if>
+</f:section>

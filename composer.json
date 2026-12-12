@@ -1,0 +1,58 @@
+{
+	"name": "rzt/formstudio",
+	"type": "typo3-cms-extension",
+	"description": "FormStudio — Visual Form Builder & Submission Management for TYPO3 (powered by FormKit)",
+	"keywords": ["typo3", "formstudio", "forms", "formkit"],
+	"license": "MIT",
+	"prefer-stable": true,
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "formstudio",
+			"version": "0.1.0",
+			"web-dir": ".Build/Web",
+			"Package": {
+				"providesPackages": []
+			}
+		}
+	},
+	"require": {
+		"php": "^8.3",
+		"typo3/cms-core": "^13.4 || ^14.0",
+		"typo3/cms-backend": "^13.4 || ^14.0",
+		"typo3/cms-extbase": "^13.4 || ^14.0",
+		"typo3/cms-fluid": "^13.4 || ^14.0",
+		"typo3/cms-frontend": "^13.4 || ^14.0"
+	},
+	"require-dev": {
+		"phpstan/phpstan": "^2.1",
+		"typo3/coding-standards": "^0.9",
+		"typo3/testing-framework": "^9.4",
+		"typo3/cms-install": "^13.4 || ^14.0"
+	},
+	"config": {
+		"bin-dir": ".Build/bin",
+		"vendor-dir": ".Build/vendor",
+		"allow-plugins": {
+			"typo3/cms-composer-installers": true,
+			"typo3/class-alias-loader": true
+		}
+	},
+	"autoload": {
+		"psr-4": {
+			"Rzt\\Formstudio\\": "Classes/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Rzt\\Formstudio\\Tests\\": "Tests/"
+		}
+	},
+	"scripts": {
+		"test:unit": "phpunit -c Build/phpunit/UnitTests.xml",
+		"test:functional": "phpunit -c Build/phpunit/FunctionalTests.xml",
+		"phpstan": "phpstan analyse -c Build/phpstan.neon --no-progress",
+		"cgl": "php-cs-fixer fix -v --dry-run --diff --config Build/php-cs-fixer.php",
+		"cgl:fix": "php-cs-fixer fix -v --config Build/php-cs-fixer.php",
+		"lint:php": "find Classes Configuration Tests -name '*.php' -print0 | xargs -0 -n 1 php -l"
+	}
+}

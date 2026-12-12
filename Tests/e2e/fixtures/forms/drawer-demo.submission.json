@@ -1,0 +1,18 @@
+{
+  "wizard": {
+    "person": {
+      "full_name": "Drawer Tester {n}",
+      "email_address": "drawer-{n}@example.org"
+    },
+    "request": {
+      "topic": "Row {n}",
+      "note": "Line one for row {n}\nLine two",
+      "attachment": [
+        { "name": "brief-{n}.pdf", "mime": "application/pdf", "size": 20480, "fileUid": 0, "storageUid": 0, "identifier": "/formstudio_uploads/e2e-drawer-demo/brief-{n}.pdf", "publicUrl": "/fileadmin/formstudio_uploads/e2e-drawer-demo/brief-{n}.pdf" },
+        { "name": "private-{n}.png", "mime": "image/png", "size": 4096, "fileUid": 0, "storageUid": 0, "identifier": "/formstudio_uploads/e2e-drawer-demo/private-{n}.png", "publicUrl": "" }
+      ],
+      "consent": true
+    }
+  },
+  "unlabelled_extra": "kept under its key"
+}

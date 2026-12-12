@@ -1,0 +1,69 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  _instanceof:
+    Rzt\Formstudio\Validation\Rules\ValidationRuleInterface:
+      tags: ['formstudio.validation_rule']
+    Rzt\Formstudio\Finisher\FinisherInterface:
+      tags: ['formstudio.finisher']
+    Rzt\Formstudio\FormDefinition\FormDefinitionProviderInterface:
+      tags: ['formstudio.definition_provider']
+    Rzt\Formstudio\Input\InputMetadataInterface:
+      tags: ['formstudio.input_metadata']
+    Rzt\Formstudio\Template\FormTemplateProviderInterface:
+      tags: ['formstudio.template_provider']
+    Rzt\Formstudio\Workspace\BackendWorkspaceProviderInterface:
+      tags: ['formstudio.backend_workspace']
+
+  Rzt\Formstudio\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Domain/Model/*'
+      - '../Classes/Validation/ValidationResult.php'
+
+  Rzt\Formstudio\Configuration\FormstudioSettingsService:
+    public: true
+
+  Rzt\Formstudio\FormDefinition\DatabaseFormProvider:
+    public: true
+
+  Rzt\Formstudio\FormDefinition\FileFormProvider:
+    public: true
+
+  Rzt\Formstudio\FormDefinition\FormDefinitionRegistry:
+    public: true
+
+  Rzt\Formstudio\Service\OverrideParserService:
+    public: true
+
+  Rzt\Formstudio\Controller\Backend\FormModuleController:
+    public: true
+
+  Rzt\Formstudio\Controller\Backend\FormBuilderAjaxController:
+    public: true
+
+  Rzt\Formstudio\Controller\Frontend\SubmissionController:
+    public: true
+
+  Rzt\Formstudio\DataProcessing\FormstudioSchemaProcessor:
+    public: true
+    tags:
+      - name: 'data.processor'
+        identifier: 'formstudio-schema'
+
+  Rzt\Formstudio\Command\CleanupSubmissionsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'formstudio:cleanup:submissions'
+        description: 'Purges expired FormStudio submission records according to GDPR retention TTL.'
+        schedulable: true
+
+  Rzt\Formstudio\Command\ReencryptSubmissionsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'formstudio:submissions:reencrypt'
+        description: 'Re-encrypts stored FormStudio submission payloads with the active encryption key (key rotation).'
+        schedulable: false

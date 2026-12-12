@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+    Boilerplate for a functional test suite setup, copied from typo3/testing-framework
+    and adapted for this extension - see FunctionalTestsBootstrap.php next to it.
+
+    Run with: Build/Scripts/runTests.sh -s functional
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="../../.Build/vendor/phpunit/phpunit/phpunit.xsd"
+     backupGlobals="true"
+     beStrictAboutTestsThatDoNotTestAnything="false"
+     bootstrap="FunctionalTestsBootstrap.php"
+     cacheDirectory=".phpunit.cache"
+     cacheResult="false"
+     colors="true"
+     displayDetailsOnTestsThatTriggerDeprecations="true"
+     displayDetailsOnTestsThatTriggerErrors="true"
+     displayDetailsOnTestsThatTriggerNotices="true"
+     displayDetailsOnTestsThatTriggerWarnings="true"
+     failOnDeprecation="false"
+     failOnNotice="true"
+     failOnRisky="false"
+     failOnWarning="true"
+     requireCoverageMetadata="false"
+>
+    <!--
+        "failOnRisky" is off: TYPO3's functional test bootstrap keeps an
+        instance's output buffer open across the test, which phpunit's
+        "did not close its own output buffers" check otherwise turns into a
+        failure unrelated to the test itself.
+
+        "failOnDeprecation" is off for the same reason "-a" is not passed by
+        default in Build/Scripts/runTests.sh: deprecations surface real
+        upgrade work (see the extension's own, e.g. implicit-nullable
+        parameters), but they should not block a green functional suite the
+        way a wrong assertion does.
+    -->
+    <testsuites>
+        <testsuite name="Functional tests">
+            <directory>../../Tests/Functional/</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <ini name="display_errors" value="1"/>
+        <env name="TYPO3_CONTEXT" value="Testing"/>
+    </php>
+</phpunit>

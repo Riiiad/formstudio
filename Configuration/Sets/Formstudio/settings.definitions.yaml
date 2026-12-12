@@ -1,0 +1,169 @@
+categories:
+  formstudio:
+    label: 'FormStudio'
+  formstudio.templates:
+    label: 'Templates'
+    parent: formstudio
+  formstudio.security:
+    label: 'Security & Rate Limiting'
+    parent: formstudio
+  formstudio.uploads:
+    label: 'File Uploads'
+    parent: formstudio
+  formstudio.i18n:
+    label: 'Localization'
+    parent: formstudio
+  formstudio.schema:
+    label: 'Schema & File Definitions'
+    parent: formstudio
+  formstudio.noJs:
+    label: 'No-JS Fallback'
+    parent: formstudio
+
+settings:
+  formstudio.templates.templateRootPath:
+    default: ''
+    type: string
+    category: formstudio.templates
+    label: 'Content Element Template Root Path'
+    description: 'Optional override path for FormstudioForm.html (e.g. EXT:my_sitepackage/Resources/Private/Templates/ContentElements/).'
+  formstudio.templates.layoutRootPath:
+    default: ''
+    type: string
+    category: formstudio.templates
+    label: 'Content Element Layout Root Path'
+  formstudio.templates.partialRootPath:
+    default: ''
+    type: string
+    category: formstudio.templates
+    label: 'Content Element Partial Root Path'
+  formstudio.templates.emailTemplateRootPath:
+    default: ''
+    type: string
+    category: formstudio.templates
+    label: 'Email Template Root Path'
+    description: 'Optional override path for FormSubmission.html and FormSubmission.txt email templates.'
+  formstudio.templates.emailLayoutRootPath:
+    default: ''
+    type: string
+    category: formstudio.templates
+    label: 'Email Layout Root Path'
+  formstudio.templates.emailPartialRootPath:
+    default: ''
+    type: string
+    category: formstudio.templates
+    label: 'Email Partial Root Path'
+
+  formstudio.security.rateLimitMax:
+    default: 15
+    type: int
+    category: formstudio.security
+    label: 'Submission Rate Limit (Max Requests)'
+    description: 'Maximum number of submissions allowed per client IP and form within the configured window.'
+  formstudio.security.rateLimitWindow:
+    default: 60
+    type: int
+    category: formstudio.security
+    label: 'Rate Limit Window (Seconds)'
+  formstudio.security.altchaMaxNumber:
+    default: 25000
+    type: int
+    category: formstudio.security
+    label: 'ALTCHA Challenge Difficulty (Max Number)'
+  formstudio.security.altchaTtl:
+    default: 300
+    type: int
+    category: formstudio.security
+    label: 'ALTCHA Challenge TTL (Seconds)'
+  formstudio.security.webhookRequireHttps:
+    default: true
+    type: bool
+    category: formstudio.security
+    label: 'Require HTTPS for Webhooks'
+    description: 'Reject non-HTTPS webhook target URLs to protect submission payloads in transit.'
+  formstudio.security.webhookAllowedHosts:
+    default: []
+    type: stringlist
+    category: formstudio.security
+    label: 'Webhook Allowed Hostnames'
+    description: 'Optional allowlist of hostnames permitted for WebhookFinisher requests. Leave empty to allow any public HTTPS host.'
+
+  formstudio.uploads.storageUid:
+    default: 1
+    type: int
+    category: formstudio.uploads
+    label: 'FAL Storage UID'
+    description: 'Target TYPO3 FAL storage UID (supports private/non-public storages for sensitive form uploads).'
+  formstudio.uploads.folderPath:
+    default: 'formstudio_uploads'
+    type: string
+    category: formstudio.uploads
+    label: 'Upload Folder Path'
+  formstudio.uploads.maxSizeBytes:
+    default: 10485760
+    type: int
+    category: formstudio.uploads
+    label: 'Maximum File Size (Bytes)'
+  formstudio.uploads.maxFilesPerField:
+    default: 10
+    type: int
+    category: formstudio.uploads
+    label: 'Maximum Files per Upload Field'
+  formstudio.uploads.allowedMimes:
+    default:
+      - 'application/pdf'
+      - 'image/jpeg'
+      - 'image/png'
+      - 'image/webp'
+      - 'text/plain'
+    type: stringlist
+    category: formstudio.uploads
+    label: 'Allowed MIME Types'
+  formstudio.uploads.deleteFilesWithSubmission:
+    default: true
+    type: bool
+    category: formstudio.uploads
+    label: 'Delete Uploaded FAL Files with Submission'
+    description: 'Automatically remove associated FAL files when a submission is deleted or purged.'
+
+  formstudio.i18n.translationOverrideFile:
+    default: ''
+    type: string
+    category: formstudio.i18n
+    label: 'Default XLIFF Translation File'
+    description: 'Optional EXT:... path to a site-wide XLIFF override file for form labels and validation messages.'
+  formstudio.i18n.fallbackLocale:
+    default: 'en'
+    type: string
+    category: formstudio.i18n
+    label: 'Fallback Locale'
+
+  formstudio.schema.fileDefinitionPaths:
+    default: []
+    type: stringlist
+    category: formstudio.schema
+    label: 'File-Based Form Definition Directories'
+    description: 'Directories scanned for read-only GitOps *.formstudio.json form definitions (e.g. EXT:my_sitepackage/Configuration/Formstudio/Forms/).'
+  formstudio.schema.allowedNodeTypes:
+    default: []
+    type: stringlist
+    category: formstudio.schema
+    label: 'Restrict $formkit node types'
+  formstudio.schema.allowRawHtmlNodes:
+    default: true
+    type: bool
+    category: formstudio.schema
+    label: 'Allow Sanitized HTML Notice Nodes'
+
+  formstudio.noJs.spamProtection:
+    default: 'honeypot'
+    type: string
+    category: formstudio.noJs
+    label: 'No-JS Spam Protection'
+    description: 'Spam protection mode for submissions without JavaScript ("honeypot" = hidden honeypot field + per-IP rate limit; "off" = refuse no-JS submissions).'
+  formstudio.noJs.tokenTtl:
+    default: 86400
+    type: int
+    category: formstudio.noJs
+    label: 'No-JS Token Lifetime (Seconds)'
+    description: 'Lifetime in seconds for security tokens embedded in cached no-JS HTML forms (default 86400 = 24 hours).'

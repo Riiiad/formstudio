@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:formstudio/Resources/Private/Language/locallang_mod.xlf" date="2026-10-28T00:00:00Z" product-name="formstudio">
+		<header/>
+		<body>
+			<trans-unit id="mlang_tabs_tab" resname="mlang_tabs_tab">
+				<source>FormStudio Builder</source>
+			</trans-unit>
+			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
+				<source>Visual FormKit JSON Schema Builder and Finisher Configuration</source>
+			</trans-unit>
+			<trans-unit id="mlang_labels_tablabel" resname="mlang_labels_tablabel">
+				<source>Create and manage accessible FormStudio forms</source>
+			</trans-unit>
+			<trans-unit id="permissions.header" resname="permissions.header">
+				<source>FormStudio Builder Permissions</source>
+			</trans-unit>
+			<trans-unit id="permissions.expert_mode.label" resname="permissions.expert_mode.label">
+				<source>Expert mode (identifiers, raw validation, technical settings)</source>
+			</trans-unit>
+			<trans-unit id="permissions.expert_mode.description" resname="permissions.expert_mode.description">
+				<source>Show machine field names, form identifiers, raw FormKit validation strings, and the Technical &amp; Accessibility section.</source>
+			</trans-unit>
+			<trans-unit id="permissions.json.label" resname="permissions.json.label">
+				<source>JSON schema editor, import and export</source>
+			</trans-unit>
+			<trans-unit id="permissions.json.description" resname="permissions.json.description">
+				<source>Allow editing raw form JSON in the builder and importing or exporting form JSON files.</source>
+			</trans-unit>
+			<trans-unit id="permissions.styling_css.label" resname="permissions.styling_css.label">
+				<source>CSS classes and advanced styling</source>
+			</trans-unit>
+			<trans-unit id="permissions.styling_css.description" resname="permissions.styling_css.description">
+				<source>Allow editing custom CSS classes on fields and forms as well as advanced styling options.</source>
+			</trans-unit>
+			<trans-unit id="permissions.finishers.label" resname="permissions.finishers.label">
+				<source>Configure finishers</source>
+			</trans-unit>
+			<trans-unit id="permissions.finishers.description" resname="permissions.finishers.description">
+				<source>Allow viewing and modifying post-submission finishers (email, database storage, redirects, downloads).</source>
+			</trans-unit>
+			<trans-unit id="permissions.finishers_webhook.label" resname="permissions.finishers_webhook.label">
+				<source>Configure webhook finishers</source>
+			</trans-unit>
+			<trans-unit id="permissions.finishers_webhook.description" resname="permissions.finishers_webhook.description">
+				<source>Allow adding, editing, and removing HTTP webhook finishers (requires finisher permission).</source>
+			</trans-unit>
+			<trans-unit id="permissions.ai_generator.label" resname="permissions.ai_generator.label">
+				<source>AI form generator</source>
+			</trans-unit>
+			<trans-unit id="permissions.ai_generator.description" resname="permissions.ai_generator.description">
+				<source>Allow generating form schemas with the AI Generator workspace.</source>
+			</trans-unit>
+			<trans-unit id="permissions.forms_delete.label" resname="permissions.forms_delete.label">
+				<source>Delete forms</source>
+			</trans-unit>
+			<trans-unit id="permissions.forms_delete.description" resname="permissions.forms_delete.description">
+				<source>Allow deleting database-stored forms in the overview and builder.</source>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_delete.label" resname="permissions.submissions_delete.label">
+				<source>Delete submissions (GDPR erasure)</source>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_delete.description" resname="permissions.submissions_delete.description">
+				<source>Allow deleting individual or selected form submissions and their uploaded files.</source>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_export.label" resname="permissions.submissions_export.label">
+				<source>Export submissions (CSV / JSON)</source>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_export.description" resname="permissions.submissions_export.description">
+				<source>Allow exporting stored submissions as CSV or JSON files.</source>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_files.label" resname="permissions.submissions_files.label">
+				<source>Download private submission uploads</source>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_files.description" resname="permissions.submissions_files.description">
+				<source>Allow downloading uploaded files from encrypted or private form submissions.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

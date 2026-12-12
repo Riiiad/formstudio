@@ -1,0 +1,2466 @@
+@import url('./frontend-form.css');
+
+.formstudio-builder-shell {
+  --fk-bg-app: var(--typo3-component-bg, light-dark(#ffffff, #141414));
+  --fk-bg-surface: var(--typo3-surface-base, light-dark(#f5f5f5, #171717));
+  --fk-bg-elevated: var(--typo3-surface-container-high, light-dark(#e6e6e6, #262626));
+  --fk-text-primary: var(--typo3-text-color-base, light-dark(#1a1a1a, #d9d9d9));
+  --fk-text-muted: var(--typo3-text-color-variant, light-dark(#666666, #b3b3b3));
+  --fk-border: var(--typo3-component-border-color, light-dark(#cccccc, #404040));
+  --fk-accent: var(--typo3-state-primary-bg, light-dark(#1f5aad, #174482));
+  --fk-accent-text: var(--typo3-state-primary-color, #ffffff);
+  --fk-accent-subtle: var(--typo3-surface-container-primary, light-dark(#d4e3f7, #08172b));
+  --fk-input-bg: var(--typo3-input-bg, light-dark(#ffffff, #121212));
+  --fk-input-color: var(--typo3-input-color, light-dark(#1a1a1a, #d9d9d9));
+  --fk-input-border: var(--typo3-input-border-color, light-dark(#bfbfbf, #404040));
+
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 140px);
+  min-height: 520px;
+  background: var(--fk-bg-surface);
+  color: var(--fk-text-primary);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--typo3-font-family, system-ui, -apple-system, sans-serif);
+}
+
+.formstudio-builder-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  flex: none;
+  background: var(--fk-bg-app);
+  color: var(--fk-text-primary);
+  border-bottom: 1px solid var(--fk-border);
+  gap: 0.4rem 0.75rem;
+}
+
+.formkit-load-select {
+  max-width: min(100%, 17rem);
+  min-width: 8rem;
+  flex: 0 1 15rem;
+  text-overflow: ellipsis;
+}
+
+.formstudio-builder-shell .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.formstudio-meta-field {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fk-text-primary);
+  margin: 0;
+}
+
+.formstudio-builder-shell input:not([type="checkbox"]):not([type="radio"]),
+.formstudio-builder-shell select,
+.formstudio-builder-shell textarea {
+  padding: 0.42rem 0.65rem;
+  background-color: var(--fk-input-bg);
+  color: var(--fk-input-color);
+  border: 1px solid var(--fk-input-border);
+  border-radius: var(--typo3-input-border-radius, 4px);
+  font-size: 0.85rem;
+}
+
+.formstudio-builder-shell input:focus,
+.formstudio-builder-shell select:focus,
+.formstudio-builder-shell textarea:focus {
+  border-color: var(--fk-accent);
+  outline: 2px solid var(--fk-accent-subtle);
+}
+
+.formstudio-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem 0.5rem;
+  margin-left: auto;
+}
+
+.formstudio-builder-actions:empty {
+  display: none;
+}
+
+.formstudio-status-badge {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+  background: var(--fk-accent-subtle);
+  border: 1px solid var(--fk-accent);
+  border-radius: 4px;
+  color: var(--fk-text-primary);
+}
+
+/* Inline status message inside the header row (aria-live region). Basis 0: it never forces a line break. */
+.formstudio-status-line {
+  flex: 1 1 0;
+  min-width: 3rem;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--fk-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.formstudio-status-line:empty {
+  display: none;
+}
+
+/* Form actions overflow menu */
+.formstudio-form-menu {
+  position: relative;
+}
+
+.formstudio-form-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 40;
+  min-width: 12rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem;
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.formstudio-form-menu-list button {
+  padding: 0.4rem 0.7rem;
+  text-align: start;
+  background: transparent;
+  color: var(--fk-text-primary);
+  border: 0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.formstudio-form-menu-list button:hover:not(:disabled),
+.formstudio-form-menu-list button:focus-visible {
+  background: var(--fk-accent-subtle);
+  outline: none;
+}
+
+.formstudio-form-menu-list button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.formstudio-form-menu-list button.is-danger {
+  color: var(--typo3-text-color-danger, light-dark(#b91c1c, #f87171));
+}
+
+.formkit-custom-locale {
+  flex: 1 0 100%;
+  max-width: 24rem;
+}
+
+/* The TYPO3 search field draws its magnifier at 12px (16px wide); keep the text clear of it. */
+.formstudio-builder-shell input[type="search"]:not([type="checkbox"]):not([type="radio"]) {
+  padding-inline-start: 2.4rem;
+}
+
+.formstudio-builder-panes {
+  --fk-inspector-width: 380px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6px var(--fk-inspector-width);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.formstudio-builder-panes.is-inspector-collapsed {
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+}
+
+.formstudio-builder-panes.is-resizing {
+  user-select: none;
+  cursor: col-resize;
+}
+
+.formkit-pane {
+  padding: 1rem;
+  overflow-y: auto;
+  min-width: 0;
+  border-right: 1px solid var(--fk-border);
+  color: var(--fk-text-primary);
+}
+
+/* Drag handle between canvas and inspector (also a keyboard-focusable separator) */
+.formstudio-pane-resizer {
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  background: var(--fk-bg-surface);
+  border-right: 1px solid var(--fk-border);
+}
+
+.formstudio-pane-resizer::after {
+  content: '';
+  position: absolute;
+  inset-block: 50% auto;
+  inset-inline: 1px;
+  height: 2.5rem;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: var(--fk-text-muted);
+  opacity: 0.45;
+}
+
+.formstudio-pane-resizer:hover,
+.formstudio-pane-resizer:focus-visible,
+.is-resizing .formstudio-pane-resizer {
+  background: var(--fk-accent-subtle);
+  outline: none;
+}
+
+.formstudio-pane-resizer:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--fk-accent);
+}
+
+.formkit-inspector-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.25rem;
+  overflow: hidden;
+  background: var(--fk-bg-app);
+  border-right: 0;
+}
+
+.formkit-inspector-rail-label {
+  writing-mode: vertical-rl;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fk-text-muted);
+}
+
+.inspector-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.inspector-head .inspector-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.inspector-head .inspector-tabs button {
+  padding: 0.32rem 0.45rem;
+  font-size: 0.75rem;
+}
+
+.inspector-collapse-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0.35rem;
+  border: 1px solid var(--fk-border);
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Inspector: every control stays inside the pane at any width */
+.formstudio-pane-inspector {
+  overflow-x: hidden;
+}
+
+.inspector-form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.inspector-form .input-with-action {
+  flex-wrap: wrap;
+}
+
+.inspector-form .input-with-action > :is(input, select) {
+  flex: 1 1 8rem;
+  width: auto;
+  min-width: 0;
+}
+
+.inspector-form .input-with-action > button {
+  flex: 0 0 auto;
+}
+
+.formstudio-pane-inspector :is(.option-row, .finisher-row-2col) {
+  min-width: 0;
+}
+
+.formstudio-pane-inspector .option-row :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Canvas zoom control + toolbar bits */
+.canvas-topbar .node-badge-rules {
+  white-space: nowrap;
+}
+
+.canvas-zoom-control {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+
+.canvas-zoom-control select {
+  padding-block: 0.25rem;
+  min-width: 7rem;
+}
+
+.formstudio-builder-shell typo3-backend-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.formstudio-builder-shell .btn-icon-only {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 1.9rem;
+  padding-inline: 0.45rem;
+}
+
+.canvas-topbar .btn typo3-backend-icon:not(:only-child),
+.formstudio-fs-toolbar .btn typo3-backend-icon:not(:only-child) {
+  vertical-align: -0.15em;
+  margin-inline-end: 0.25rem;
+}
+
+.formstudio-fs-toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--fk-bg-app);
+  border-bottom: 1px solid var(--fk-border);
+}
+
+.formstudio-fs-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 24rem;
+}
+
+.formstudio-fs-title .formkit-active-form-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.formstudio-fs-spacer {
+  flex: 1 1 0;
+}
+
+/* Full screen: the editor becomes a fixed layer over the whole module frame (DocHeader, tabs, headers) */
+html.formstudio-fullscreen-active {
+  overflow: hidden;
+}
+
+.formstudio-builder-shell--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1030;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.formstudio-builder-shell--fullscreen .formkit-pane {
+  padding: 0.75rem;
+}
+
+.formkit-pane h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--fk-text-primary);
+}
+
+.formstudio-pane-hint {
+  font-size: 0.78rem;
+  color: var(--fk-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.formstudio-pane-palette,
+.formstudio-pane-inspector {
+  background: var(--fk-bg-app);
+}
+
+.formstudio-pane-canvas {
+  background: var(--fk-bg-surface);
+}
+
+.formstudio-palette-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.formstudio-palette-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-primary);
+  cursor: grab;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.formstudio-palette-item strong {
+  color: var(--fk-text-primary);
+  font-size: 0.85rem;
+}
+
+.formstudio-palette-item:hover,
+.formstudio-palette-item:focus-visible {
+  border-color: var(--fk-accent);
+  background: var(--fk-accent-subtle);
+  outline: 2px solid var(--fk-accent);
+}
+
+.palette-badge {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fk-text-muted);
+}
+
+.canvas-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 1180px) {
+  .canvas-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.structure-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.structure-pane-header h3 {
+  margin: 0;
+}
+
+.btn-add-element {
+  white-space: nowrap;
+}
+
+.node-tree-list,
+.node-children-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.node-children-list {
+  margin-top: 0.5rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--fk-border);
+}
+
+.node-tree-item,
+.node-tree-child {
+  background: var(--fk-bg-app);
+  color: var(--fk-text-primary);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+}
+
+.node-tree-item.is-selected,
+.node-tree-child.is-selected {
+  border-color: var(--fk-accent);
+  background: var(--fk-accent-subtle);
+}
+
+.node-tree-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.node-tree-info {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.node-tree-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btn-add-step,
+.btn-add-child {
+  padding: 0.12rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid var(--fk-accent);
+  background: var(--fk-accent-subtle);
+  color: var(--fk-text-primary);
+  cursor: pointer;
+}
+
+.btn-add-step:hover,
+.btn-add-child:hover {
+  background: var(--fk-accent);
+  color: var(--fk-accent-text);
+}
+
+.node-tree-row code {
+  color: var(--fk-text-muted);
+  font-size: 0.78rem;
+}
+
+.node-type-pill {
+  background: var(--fk-accent-subtle);
+  color: var(--fk-text-primary);
+  border: 1px solid var(--fk-accent);
+  font-size: 0.72rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.node-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--typo3-text-color-danger, #ef4444);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.15rem;
+  border-radius: 4px;
+}
+
+.node-remove-btn:hover {
+  background: var(--typo3-surface-container-danger, rgba(239, 68, 68, 0.15));
+}
+
+.canvas-live-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.preview-badge {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  background: light-dark(#dbeafe, #1c2636);
+  color: light-dark(#1e40af, #bfdbfe);
+  border: 1px solid light-dark(#93c5fd, #3b82f6);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.live-preview-box {
+  background: light-dark(#ffffff, #262626);
+  color: light-dark(#111827, #f3f4f6);
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.inspector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--fk-border);
+  padding-bottom: 0.5rem;
+}
+
+.inspector-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.62rem;
+  border: 1px solid var(--fk-border);
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.inspector-tabs button.active {
+  background: var(--fk-accent);
+  border-color: var(--fk-accent);
+  color: var(--fk-accent-text);
+}
+
+.inspector-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15rem;
+  padding: 0.05rem 0.32rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--fk-bg-app);
+  color: var(--fk-text-primary);
+  border: 1px solid var(--fk-border);
+}
+
+.inspector-tab-badge.is-condition {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: light-dark(#059669, #34d399);
+  color: light-dark(#059669, #34d399);
+}
+
+.inspector-tabs button.active .inspector-tab-badge {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+/* Tree Node Status Badges */
+.node-badge-required {
+  color: var(--typo3-text-color-danger, #dc2626);
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+
+.node-badge-condition {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid light-dark(#059669, #34d399);
+  color: light-dark(#059669, #34d399);
+}
+
+.node-badge-rules {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: var(--fk-bg-elevated);
+  border: 1px solid var(--fk-border);
+  color: var(--fk-text-muted);
+}
+
+/* Visual Validation & Condition Builders */
+.visual-builder-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.toggle-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--fk-bg-elevated);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toggle-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.toggle-card-text strong {
+  font-size: 0.84rem;
+  color: var(--fk-text-primary);
+}
+
+.toggle-card-text span {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--fk-text-muted);
+}
+
+.toggle-checkbox {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.builder-summary-pill {
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  background: var(--fk-accent-subtle);
+  border: 1px solid var(--fk-accent);
+  color: var(--fk-text-primary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.rule-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--fk-bg-elevated);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+}
+
+.rule-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.btn-rule-remove {
+  background: transparent;
+  border: none;
+  color: var(--typo3-text-color-danger, #ef4444);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+}
+
+.btn-rule-remove:hover {
+  background: var(--typo3-surface-container-danger, rgba(239, 68, 68, 0.15));
+}
+
+.rule-inline-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.rule-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rule-inline-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--fk-text-primary);
+  margin: 0;
+}
+
+.rule-inline-field input,
+.rule-inline-field select {
+  width: 100%;
+}
+
+.rule-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--fk-text-muted);
+}
+
+.mime-preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mime-preset-list .finisher-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.mime-preset-list .finisher-checkbox-row input[type="checkbox"] {
+  flex: none;
+  margin-top: 0.2rem;
+}
+
+.mime-preset-list .finisher-checkbox-row input[type="checkbox"]:disabled {
+  outline: 1px dashed var(--fk-border);
+}
+
+.rule-add-bar {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.rule-add-bar select {
+  flex: 1;
+}
+
+.condition-combinator-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.condition-combinator-row select {
+  flex: 1;
+}
+
+.advanced-disclosure {
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px dashed var(--fk-border);
+  border-radius: 6px;
+  background: var(--fk-bg-surface);
+}
+
+.advanced-disclosure summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--fk-text-muted);
+  user-select: none;
+}
+
+.advanced-disclosure[open] summary {
+  margin-bottom: 0.6rem;
+}
+
+.advanced-disclosure label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.advanced-disclosure label:last-child {
+  margin-bottom: 0;
+}
+
+.a11y-guardrail-box {
+  background: var(--typo3-surface-container-danger, rgba(239, 68, 68, 0.12));
+  border: 1px solid var(--typo3-text-color-danger, #ef4444);
+  color: var(--typo3-surface-container-danger-text, var(--fk-text-primary));
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.a11y-guardrail-box h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--typo3-text-color-danger, #ef4444);
+}
+
+.a11y-guardrail-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+}
+
+.a11y-error {
+  color: var(--typo3-text-color-danger, #ef4444);
+  cursor: pointer;
+  margin-bottom: 0.25rem;
+}
+
+.a11y-warning {
+  color: var(--typo3-text-color-warning, #f59e0b);
+  cursor: pointer;
+  margin-bottom: 0.25rem;
+}
+
+.inspector-form,
+.finishers-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.inspector-form label,
+.finisher-card label,
+.formkit-rte-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fk-text-primary);
+  min-width: 0;
+  margin: 0;
+}
+
+.finisher-card input:not([type="checkbox"]):not([type="radio"]),
+.finisher-card select,
+.finisher-card textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.input-with-action {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.input-with-action input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.input-with-action button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.input-with-action button,
+.finisher-add-buttons button,
+.finisher-card-header button {
+  padding: 0.35rem 0.65rem;
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-primary);
+  border: 1px solid var(--fk-border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.input-with-action button:hover,
+.finisher-add-buttons button:hover,
+.finisher-card-header button:hover {
+  border-color: var(--fk-accent);
+  background: var(--fk-accent-subtle);
+}
+
+.finisher-add-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.finisher-card {
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.finisher-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.json-viewer pre {
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-primary);
+  border: 1px solid var(--fk-border);
+  padding: 0.85rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  overflow-x: auto;
+}
+
+.inspector-options-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--fk-bg-elevated);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.options-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.options-header h4 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fk-text-primary);
+}
+
+.btn-add-option {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--fk-accent);
+  color: var(--fk-accent-text);
+  border: 1px solid var(--fk-accent);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-add-option:hover {
+  filter: brightness(1.1);
+}
+
+.options-empty {
+  font-size: 0.8rem;
+  color: var(--fk-text-muted);
+  padding: 0.35rem 0;
+}
+
+.option-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  background: var(--fk-bg-app);
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--fk-border);
+  border-radius: 4px;
+}
+
+.option-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.option-field-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--fk-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.btn-remove-option {
+  background: transparent;
+  border: none;
+  color: var(--typo3-text-color-danger, #ef4444);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+.btn-remove-option:hover {
+  background: var(--typo3-surface-container-danger, rgba(239, 68, 68, 0.15));
+}
+
+.finisher-checkbox-row {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+  cursor: pointer;
+}
+
+/* Dedicated Finishers Tab Workspace */
+.finishers-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  gap: 1rem;
+  overflow-y: auto;
+  background: var(--fk-bg-surface);
+  color: var(--fk-text-primary);
+}
+
+.finishers-workspace-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+}
+
+.finishers-workspace-toolbar h3 {
+  margin: 0 0 0.2rem 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.finishers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.finishers-workspace .finisher-card {
+  background: var(--fk-bg-app);
+  padding: 1rem;
+  gap: 0.75rem;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.finisher-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.finisher-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.finisher-card-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.finisher-row-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.finisher-checkbox-row {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.finisher-checkbox-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.btn-finisher-remove {
+  border-color: var(--typo3-text-color-danger, #ef4444) !important;
+  color: var(--typo3-text-color-danger, #ef4444) !important;
+}
+
+/* Submissions Manager */
+.submissions-manager {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  gap: 1rem;
+  overflow-y: auto;
+  background: var(--fk-bg-surface);
+  color: var(--fk-text-primary);
+}
+
+.submissions-manager > * {
+  flex-shrink: 0;
+}
+
+.submissions-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+}
+
+.submissions-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.submissions-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.submissions-exports {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.submissions-empty {
+  padding: 2rem;
+  text-align: center;
+  background: var(--fk-bg-app);
+  border: 1px dashed var(--fk-border);
+  border-radius: 6px;
+  color: var(--fk-text-muted);
+}
+
+.submissions-table-wrap {
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.submissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.submissions-table th,
+.submissions-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--fk-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.submissions-table th {
+  background: var(--fk-bg-elevated);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.submission-security-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: var(--fk-bg-elevated);
+  border: 1px solid var(--fk-border);
+}
+
+.submission-security-badge.is-encrypted {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #059669;
+  color: #059669;
+}
+
+.submission-field-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.submission-field-chip {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.45rem;
+  background: var(--fk-bg-elevated);
+  border: 1px solid var(--fk-border);
+  border-radius: 4px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.submission-actions-cell {
+  white-space: nowrap;
+}
+
+.submission-actions-cell > * + * {
+  margin-inline-start: 0.35rem;
+}
+
+.btn-submission-action,
+.btn-submission-delete {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--fk-border);
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-primary);
+}
+
+.btn-submission-delete {
+  border-color: var(--typo3-text-color-danger, #ef4444);
+  color: var(--typo3-text-color-danger, #ef4444);
+}
+
+.submission-detail-row td {
+  background: var(--fk-bg-surface);
+  padding: 0.9rem 1.25rem;
+}
+
+.submission-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.65rem;
+}
+
+.submission-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 4px;
+}
+
+.submission-detail-key {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fk-text-muted);
+}
+
+.submission-detail-val {
+  font-size: 0.84rem;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   Direct-Manipulation WYSIWYG Visual Canvas (Design & Interactive Preview)
+   ========================================================================== */
+.canvas-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.canvas-mode-toggle {
+  display: inline-flex;
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.canvas-mode-btn {
+  padding: 0.35rem 0.8rem;
+  border: none;
+  background: transparent;
+  color: var(--fk-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.canvas-mode-btn.active {
+  background: var(--fk-accent);
+  color: var(--fk-accent-text);
+}
+
+.canvas-design-surface {
+  background: light-dark(#ffffff, #262626);
+  color: light-dark(#111827, #f3f4f6);
+  border: 1px solid var(--fk-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.canvas-fields-stack,
+.canvas-children-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.canvas-field-card {
+  position: relative;
+  border: 1.5px solid light-dark(#e5e7eb, #3a3a3a);
+  border-radius: 8px;
+  background: light-dark(#ffffff, #262626);
+  padding: 0.65rem 0.9rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.canvas-field-card:hover {
+  border-color: light-dark(#93c5fd, #3b82f6);
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.08);
+}
+
+.canvas-field-card.is-selected {
+  border-color: light-dark(#2563eb, #60a5fa);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  background: light-dark(#f8fbff, #1c2636);
+}
+
+.canvas-field-card.is-conditional {
+  border-style: dashed;
+}
+
+.canvas-field-card.is-drag-over {
+  border-top: 3px solid light-dark(#2563eb, #60a5fa);
+}
+
+.canvas-field-card.is-container {
+  background: light-dark(#f9fafb, #2a2a2a);
+}
+
+.canvas-field-card.is-container.is-selected {
+  background: light-dark(#f0f6ff, #1c2636);
+}
+
+.canvas-field-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid light-dark(#f1f5f9, #303030);
+  flex-wrap: wrap;
+}
+
+.canvas-field-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.canvas-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  color: light-dark(#94a3b8, #7b8494);
+  padding: 0.15rem;
+  user-select: none;
+}
+
+.canvas-drag-handle:active {
+  cursor: grabbing;
+}
+
+.canvas-container-title {
+  font-size: 0.88rem;
+  color: light-dark(#0f172a, #f3f4f6);
+}
+
+.canvas-field-name {
+  font-size: 0.74rem;
+  color: light-dark(#64748b, #b8bfca);
+  background: light-dark(#f1f5f9, #303030);
+  padding: 0.08rem 0.35rem;
+  border-radius: 3px;
+}
+
+.canvas-field-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.canvas-move-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid light-dark(#cbd5e1, #7b8494);
+  background: light-dark(#ffffff, #262626);
+  color: light-dark(#334155, #d1d5db);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.canvas-move-btn:hover:not(:disabled) {
+  border-color: light-dark(#2563eb, #60a5fa);
+  color: light-dark(#1d4ed8, #93c5fd);
+  background: light-dark(#eff6ff, #1c2636);
+}
+
+.canvas-move-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.canvas-field-preview .formkit-outer {
+  margin-bottom: 0;
+}
+
+.canvas-container-body {
+  padding-top: 0.25rem;
+}
+
+.canvas-container-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1px dashed light-dark(#cbd5e1, #7b8494);
+  border-radius: 6px;
+  background: light-dark(#ffffff, #262626);
+  color: light-dark(#64748b, #9ca3af);
+  font-size: 0.84rem;
+}
+
+.canvas-hidden-preview {
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+  background: light-dark(#f1f5f9, #303030);
+  color: light-dark(#475569, #cbd5e1);
+  font-size: 0.82rem;
+}
+
+.canvas-append-btn {
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.65rem;
+  border: 1.5px dashed light-dark(#cbd5e1, #7b8494);
+  border-radius: 6px;
+  background: light-dark(#f8fafc, #202020);
+  color: light-dark(#334155, #d1d5db);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.canvas-append-btn:hover {
+  border-color: light-dark(#2563eb, #60a5fa);
+  background: light-dark(#eff6ff, #1c2636);
+  color: light-dark(#1d4ed8, #93c5fd);
+}
+
+.canvas-empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: light-dark(#64748b, #9ca3af);
+}
+
+/* ==========================================================================
+   Dedicated Styling Tab Workspace
+   ========================================================================== */
+.styling-workspace {
+  padding: 1.25rem;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--fk-bg-surface);
+}
+
+.styling-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 460px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .styling-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.styling-controls-column,
+.styling-preview-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.styling-workspace .finisher-card h4 {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.styling-color-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.styling-color-picker {
+  width: 38px;
+  height: 34px;
+  padding: 2px !important;
+  cursor: pointer;
+}
+
+.formkit-active-form-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.formkit-active-form-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--fk-text-primary);
+}
+
+.formkit-active-form-slug {
+  font-size: 0.78rem;
+  color: var(--fk-text-muted);
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border);
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Pre-Configured Form Template Gallery (Modern Soft Colors)
+   ========================================================================== */
+.template-gallery-workspace {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--fk-bg-surface);
+}
+
+.template-gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.template-gallery-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fk-text-primary);
+}
+
+.template-gallery-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.template-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fk-text-primary);
+  margin: 0;
+  cursor: pointer;
+  padding: 0.35rem 0.65rem;
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 6px;
+}
+
+.template-gallery-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.template-gallery-body.has-preview {
+  grid-template-columns: minmax(340px, 1.05fr) minmax(360px, 0.95fr);
+}
+
+@media (max-width: 1100px) {
+  .template-gallery-body.has-preview {
+    grid-template-columns: 1fr;
+  }
+}
+
+.template-cards-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.template-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+
+.template-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1rem 1.05rem;
+  border-radius: 12px;
+  /* --tpl-soft-bg / --tpl-soft-border are pastel light-mode colors set inline per template;
+     in dark mode they are tinted into the dark surface so the light text stays readable. */
+  background: light-dark(
+    var(--tpl-soft-bg, #f8fafc),
+    color-mix(in srgb, var(--tpl-soft-bg, #3a3a3a) 12%, #202020)
+  );
+  border: 1.5px solid light-dark(
+    var(--tpl-soft-border, #e2e8f0),
+    color-mix(in srgb, var(--tpl-accent, #60a5fa) 45%, #6b7280)
+  );
+  color: light-dark(#0f172a, #f3f4f6);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.template-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  border-color: var(--tpl-accent, light-dark(#2563eb, #60a5fa));
+}
+
+.template-card.is-selected {
+  border-color: var(--tpl-accent, light-dark(#2563eb, #60a5fa));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tpl-accent, light-dark(#2563eb, #60a5fa)) 20%, transparent);
+}
+
+.template-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+}
+
+.template-card-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: light-dark(rgba(255, 255, 255, 0.85), rgba(38, 38, 38, 0.85));
+  color: light-dark(#334155, #d1d5db);
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.12));
+}
+
+.template-card-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.template-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: light-dark(#0f172a, #f3f4f6);
+  margin-bottom: 0.3rem;
+}
+
+.template-card-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: light-dark(#475569, #cbd5e1);
+}
+
+.template-setup-bar {
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.template-setup-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.template-setup-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.template-preview-panel {
+  background: linear-gradient(
+    180deg,
+    light-dark(var(--tpl-soft-bg, #f8fafc), color-mix(in srgb, var(--tpl-soft-bg, #3a3a3a) 12%, #202020)) 0%,
+    light-dark(#ffffff, #262626) 120px
+  );
+  border: 1.5px solid light-dark(
+    var(--tpl-soft-border, #e2e8f0),
+    color-mix(in srgb, var(--tpl-accent, #60a5fa) 45%, #6b7280)
+  );
+  border-radius: 12px;
+  padding: 1.25rem;
+  color: light-dark(#0f172a, #f3f4f6);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.template-preview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.template-preview-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: light-dark(#0f172a, #f3f4f6);
+}
+
+/* ==========================================================================
+   AI FormKit Schema Generator Workspace Tab
+   ========================================================================== */
+.formkit-ai-workspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.05fr) minmax(360px, 0.95fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .formkit-ai-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formkit-ai-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formkit-ai-card,
+.formkit-ai-preview-shell {
+  background: light-dark(#ffffff, #262626);
+  border: 1px solid light-dark(#e2e8f0, #3a3a3a);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.formkit-ai-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.formkit-ai-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: light-dark(#0f172a, #f3f4f6);
+}
+
+.formkit-ai-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: light-dark(#64748b, #9ca3af);
+  line-height: 1.45;
+}
+
+.formkit-ai-endpoint-pill {
+  font-size: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: light-dark(#f1f5f9, #303030);
+  color: light-dark(#334155, #d1d5db);
+  border: 1px solid light-dark(#cbd5e1, #7b8494);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  white-space: nowrap;
+}
+
+.formkit-ai-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.formkit-ai-examples-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: light-dark(#475569, #cbd5e1);
+}
+
+.formkit-ai-chip {
+  border: 1px solid light-dark(#cbd5e1, #7b8494);
+  background: light-dark(#f8fafc, #202020);
+  color: light-dark(#1e293b, #e2e8f0);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.formkit-ai-chip:hover:not(:disabled) {
+  background: light-dark(#eff6ff, #1c2636);
+  border-color: light-dark(#93c5fd, #3b82f6);
+  color: light-dark(#1d4ed8, #93c5fd);
+}
+
+.formkit-ai-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: light-dark(#1e293b, #e2e8f0);
+  margin-bottom: 0.4rem;
+}
+
+.formkit-ai-textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-size: 0.92rem;
+}
+
+.formkit-ai-actions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.formkit-ai-hint {
+  font-size: 0.78rem;
+  color: light-dark(#64748b, #9ca3af);
+}
+
+.formkit-ai-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.formkit-ai-meta-key {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: light-dark(#64748b, #9ca3af);
+  margin-bottom: 0.15rem;
+}
+
+.formkit-ai-apply-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid light-dark(#e2e8f0, #3a3a3a);
+}
+
+.formkit-ai-json-pre {
+  margin-top: 0.9rem;
+  margin-bottom: 0;
+  max-height: 320px;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 0.85rem;
+  font-size: 0.78rem;
+}
+
+.formkit-ai-preview-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid light-dark(#e2e8f0, #3a3a3a);
+}
+
+.formkit-ai-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: light-dark(#f8fafc, #202020);
+  border: 1px dashed light-dark(#cbd5e1, #7b8494);
+  border-radius: 10px;
+}
+
+.formkit-ai-engine-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .formkit-ai-engine-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formkit-ai-engine-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid light-dark(#cbd5e1, #7b8494);
+  background: light-dark(#f8fafc, #202020);
+  color: light-dark(#1e293b, #e2e8f0);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.formkit-ai-engine-btn strong {
+  font-size: 0.82rem;
+}
+
+.formkit-ai-engine-sub {
+  font-size: 0.72rem;
+  color: light-dark(#64748b, #9ca3af);
+  line-height: 1.25;
+}
+
+.formkit-ai-engine-btn:hover:not(:disabled) {
+  border-color: light-dark(#93c5fd, #3b82f6);
+  background: light-dark(#eff6ff, #1c2636);
+}
+
+.formkit-ai-engine-btn.active {
+  border-color: light-dark(#2563eb, #60a5fa);
+  background: light-dark(#eff6ff, #1c2636);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.formkit-ai-engine-btn.active strong {
+  color: light-dark(#1d4ed8, #93c5fd);
+}
+
+.formkit-ai-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: light-dark(#334155, #d1d5db);
+  margin-bottom: 0.35rem;
+}
+
+.formkit-ai-progress-file {
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: light-dark(#64748b, #9ca3af);
+  margin-top: 0.25rem;
+  word-break: break-all;
+}
+
+/* Finisher Conditional Execution Box */
+.finisher-condition-box {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.finisher-condition-presets {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.finisher-condition-select {
+  flex: 1;
+  min-width: 180px;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #f8fafc;
+}
+
+.btn-finisher-clear-cond {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+}
+
+.btn-finisher-clear-cond:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* === Phase 3: Forms overview, submissions, rich text === */
+.formkit-overview {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  background: var(--fk-bg-surface);
+  color: var(--fk-text-primary);
+}
+
+.formkit-overview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.formkit-overview-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.formkit-overview-table td {
+  vertical-align: middle;
+}
+
+.submissions-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formkit-rte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.formkit-rte-link {
+  margin-bottom: 0.35rem;
+}
+
+.formkit-rte-area {
+  min-height: 5rem;
+  height: auto;
+  overflow: auto;
+  background: var(--fk-pv-input-bg, #fff);
+  color: var(--fk-text-strong, inherit);
+}
+
+.formkit-rte-area[contenteditable='false'] {
+  background: var(--fk-surface-muted, #f1f5f9);
+}
+
+.formkit-rte-area.is-empty:not(:focus)::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.formkit-rte-source {
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+
+/* === Phase 3: Editor core (undo/redo, dirty, JSON mode) === */
+.formkit-json-editor {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* Keep the Actions column of the submissions table inside the viewport at ~1280px. */
+.submissions-table .submission-field-chip {
+  max-width: 9.5rem;
+}
+
+.submissions-table th,
+.submissions-table td {
+  padding-inline: 0.6rem;
+}
+
+/* Row actions stay reachable even when the table needs horizontal scrolling. */
+.submissions-table th:last-child,
+.submissions-table td.submission-actions-cell {
+  position: sticky;
+  right: 0;
+  background: var(--fk-bg-app);
+  box-shadow: -1px 0 0 var(--fk-border);
+}
+
+.submissions-table th:last-child {
+  background: var(--fk-bg-elevated);
+}
+
+/* ==========================================================================
+   Flow layout: every workspace except the builder canvas is a normal page.
+   The TYPO3 module body (the iframe document) scrolls, like in core modules;
+   the builder keeps its fixed multi-pane layout (independent canvas/inspector scroll).
+   ========================================================================== */
+.formstudio-builder-shell--flow {
+  --fk-sticky-top: var(--module-docheader-sticky-height, 0px);
+  height: auto;
+  min-height: 0;
+  /* clip (not hidden): no scroll container, so sticky children stick to the module scroll area */
+  overflow: clip;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.formstudio-builder-shell--flow :is(.formkit-overview, .submissions-manager, .finishers-workspace, .styling-workspace, .template-gallery-workspace) {
+  flex: none;
+  overflow: visible;
+  padding-inline: 0;
+  padding-block: 0.5rem 1rem;
+  background: transparent;
+}
+
+.formstudio-builder-shell--flow .submissions-manager {
+  gap: 0.5rem;
+}
+
+/* Sticky filter / search bar */
+.formstudio-builder-shell--flow :is(.submissions-toolbar, .formkit-overview-toolbar) {
+  position: sticky;
+  top: var(--fk-sticky-top);
+  z-index: 6;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  background: var(--fk-bg-app);
+  border: 1px solid var(--fk-border);
+  border-radius: 4px;
+}
+
+.formstudio-builder-shell--flow .submissions-filters {
+  gap: 0.5rem;
+}
+
+.formstudio-builder-shell--flow .submissions-filter-field {
+  font-size: 0.72rem;
+}
+
+/* Tables: core "table table-striped table-hover" look, dense rows, sticky header */
+.formstudio-builder-shell--flow :is(.submissions-table-wrap, .formkit-overview-table-wrap) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.formstudio-builder-shell--flow :is(.submissions-table, .formkit-overview-table) {
+  --bs-table-bg: transparent;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.formstudio-builder-shell--flow :is(.submissions-table, .formkit-overview-table) :is(th, td) {
+  padding: 0.3rem 0.6rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--fk-border);
+}
+
+.formstudio-builder-shell--flow :is(.submissions-table, .formkit-overview-table) thead th {
+  position: sticky;
+  top: calc(var(--fk-sticky-top) + var(--fk-toolbar-h, 3.25rem));
+  z-index: 5;
+  background: var(--fk-bg-elevated);
+  white-space: nowrap;
+  border-bottom: 2px solid var(--fk-border);
+}
+
+.formstudio-builder-shell--flow .submissions-table tbody tr:nth-child(odd) > * {
+  background: color-mix(in srgb, var(--fk-text-primary) 4%, var(--fk-bg-app));
+}
+
+.formstudio-builder-shell--flow .submissions-table tbody tr:nth-child(even) > * {
+  background: var(--fk-bg-app);
+}
+
+.formstudio-builder-shell--flow .submissions-table tbody tr:hover > * {
+  background: var(--fk-accent-subtle);
+}
+
+.formstudio-builder-shell--flow .submissions-table tbody tr.table-active > * {
+  background: var(--fk-accent-subtle);
+}
+
+.formstudio-builder-shell--flow .submissions-table .submission-field-chips {
+  flex-wrap: nowrap;
+}
+
+.formstudio-builder-shell--flow .submissions-table .submission-field-chip {
+  max-width: 6.5rem;
+  padding: 0.05rem 0.35rem;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Row actions are no longer a sticky column (nothing scrolls horizontally any more) */
+.formstudio-builder-shell--flow .submissions-table td.submission-actions-cell {
+  position: static;
+  box-shadow: none;
+}
+
+.formstudio-builder-shell--flow .formkit-overview-title {
+  text-decoration: none;
+  text-align: start;
+}
+
+.formstudio-builder-shell--flow .formkit-overview-title:hover strong {
+  text-decoration: underline;
+}
+
+.formstudio-builder-shell--flow .formkit-overview-table td .btn-group {
+  flex-wrap: nowrap;
+}
+
+.formstudio-builder-shell--flow .submissions-pagination {
+  padding-block: 0.25rem;
+}
+
+/* Compact controls in the sticky toolbars (14" screens) */
+.formstudio-builder-shell--flow :is(.submissions-toolbar, .formkit-overview-toolbar) :is(input:not([type="checkbox"]):not([type="radio"]), select, .btn) {
+  height: 2rem;
+  min-height: 0;
+  padding-block: 0.15rem;
+  font-size: 0.8rem;
+}
+
+.formstudio-builder-shell--flow .submissions-toolbar {
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
+}
+
+.formstudio-builder-shell--flow .submissions-filter-field select[class*="form-select"]:first-of-type {
+  max-width: 15rem;
+}
+
+.formstudio-builder-shell--flow .submission-chips-cell {
+  max-width: 20rem;
+  overflow: hidden;
+}
+
+.formstudio-builder-shell--flow .submissions-table td:nth-child(3) {
+  white-space: nowrap;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.formstudio-builder-shell--flow .submissions-table .submission-actions-cell {
+  white-space: nowrap;
+}

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:formstudio/Resources/Private/Language/locallang_mod.xlf" date="2026-10-28T00:00:00Z" product-name="formstudio">
+		<header/>
+		<body>
+			<trans-unit id="mlang_tabs_tab" resname="mlang_tabs_tab">
+				<source>FormStudio Builder</source>
+				<target>FormKit-Builder</target>
+			</trans-unit>
+			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
+				<source>Visual FormKit JSON Schema Builder and Finisher Configuration</source>
+				<target>Visueller FormKit-JSON-Schema-Builder und Finisher-Konfiguration</target>
+			</trans-unit>
+			<trans-unit id="mlang_labels_tablabel" resname="mlang_labels_tablabel">
+				<source>Create and manage accessible FormStudio forms</source>
+				<target>Barrierefreie FormKit-Formulare erstellen und verwalten</target>
+			</trans-unit>
+			<trans-unit id="permissions.header" resname="permissions.header">
+				<source>FormStudio Builder Permissions</source>
+				<target>FormKit-Builder-Berechtigungen</target>
+			</trans-unit>
+			<trans-unit id="permissions.expert_mode.label" resname="permissions.expert_mode.label">
+				<source>Expert mode (identifiers, raw validation, technical settings)</source>
+				<target>Expertenmodus (Bezeichner, Roh-Validierung, technische Einstellungen)</target>
+			</trans-unit>
+			<trans-unit id="permissions.expert_mode.description" resname="permissions.expert_mode.description">
+				<source>Show machine field names, form identifiers, raw FormKit validation strings, and the Technical &amp; Accessibility section.</source>
+				<target>Maschinenlesbare Feldnamen, Formular-Bezeichner, FormKit-Validierungsausdrücke sowie den Bereich „Technik &amp; Barrierefreiheit“ anzeigen.</target>
+			</trans-unit>
+			<trans-unit id="permissions.json.label" resname="permissions.json.label">
+				<source>JSON schema editor, import and export</source>
+				<target>JSON-Schema-Editor, Import und Export</target>
+			</trans-unit>
+			<trans-unit id="permissions.json.description" resname="permissions.json.description">
+				<source>Allow editing raw form JSON in the builder and importing or exporting form JSON files.</source>
+				<target>Bearbeitung des Formular-JSON im Builder sowie Import und Export von Formular-JSON-Dateien erlauben.</target>
+			</trans-unit>
+			<trans-unit id="permissions.styling_css.label" resname="permissions.styling_css.label">
+				<source>CSS classes and advanced styling</source>
+				<target>CSS-Klassen und erweitertes Styling</target>
+			</trans-unit>
+			<trans-unit id="permissions.styling_css.description" resname="permissions.styling_css.description">
+				<source>Allow editing custom CSS classes on fields and forms as well as advanced styling options.</source>
+				<target>Bearbeitung eigener CSS-Klassen an Feldern und Formularen sowie erweiterte Styling-Optionen erlauben.</target>
+			</trans-unit>
+			<trans-unit id="permissions.finishers.label" resname="permissions.finishers.label">
+				<source>Configure finishers</source>
+				<target>Finisher konfigurieren</target>
+			</trans-unit>
+			<trans-unit id="permissions.finishers.description" resname="permissions.finishers.description">
+				<source>Allow viewing and modifying post-submission finishers (email, database storage, redirects, downloads).</source>
+				<target>Anzeigen und Bearbeiten von Finishern nach dem Absenden (E-Mail, Datenbankspeicherung, Weiterleitungen, Downloads) erlauben.</target>
+			</trans-unit>
+			<trans-unit id="permissions.finishers_webhook.label" resname="permissions.finishers_webhook.label">
+				<source>Configure webhook finishers</source>
+				<target>Webhook-Finisher konfigurieren</target>
+			</trans-unit>
+			<trans-unit id="permissions.finishers_webhook.description" resname="permissions.finishers_webhook.description">
+				<source>Allow adding, editing, and removing HTTP webhook finishers (requires finisher permission).</source>
+				<target>Hinzufügen, Bearbeiten und Entfernen von HTTP-Webhook-Finishern erlauben (setzt die Finisher-Berechtigung voraus).</target>
+			</trans-unit>
+			<trans-unit id="permissions.ai_generator.label" resname="permissions.ai_generator.label">
+				<source>AI form generator</source>
+				<target>KI-Formulargenerator</target>
+			</trans-unit>
+			<trans-unit id="permissions.ai_generator.description" resname="permissions.ai_generator.description">
+				<source>Allow generating form schemas with the AI Generator workspace.</source>
+				<target>Erzeugen von Formularschemata mit dem KI-Generator-Arbeitsbereich erlauben.</target>
+			</trans-unit>
+			<trans-unit id="permissions.forms_delete.label" resname="permissions.forms_delete.label">
+				<source>Delete forms</source>
+				<target>Formulare löschen</target>
+			</trans-unit>
+			<trans-unit id="permissions.forms_delete.description" resname="permissions.forms_delete.description">
+				<source>Allow deleting database-stored forms in the overview and builder.</source>
+				<target>Löschen von in der Datenbank gespeicherten Formularen in der Übersicht und im Builder erlauben.</target>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_delete.label" resname="permissions.submissions_delete.label">
+				<source>Delete submissions (GDPR erasure)</source>
+				<target>Einsendungen löschen (DSGVO-Löschung)</target>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_delete.description" resname="permissions.submissions_delete.description">
+				<source>Allow deleting individual or selected form submissions and their uploaded files.</source>
+				<target>Löschen einzelner oder ausgewählter Einsendungen einschließlich hochgeladener Dateien erlauben.</target>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_export.label" resname="permissions.submissions_export.label">
+				<source>Export submissions (CSV / JSON)</source>
+				<target>Einsendungen exportieren (CSV / JSON)</target>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_export.description" resname="permissions.submissions_export.description">
+				<source>Allow exporting stored submissions as CSV or JSON files.</source>
+				<target>Exportieren gespeicherter Einsendungen als CSV- oder JSON-Dateien erlauben.</target>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_files.label" resname="permissions.submissions_files.label">
+				<source>Download private submission uploads</source>
+				<target>Private Uploads aus Einsendungen herunterladen</target>
+			</trans-unit>
+			<trans-unit id="permissions.submissions_files.description" resname="permissions.submissions_files.description">
+				<source>Allow downloading uploaded files from encrypted or private form submissions.</source>
+				<target>Herunterladen hochgeladener Dateien aus verschlüsselten oder privaten Formulareinsendungen erlauben.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

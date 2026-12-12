@@ -1,0 +1,17 @@
+# Second test site: access-restricted pages, own site root.
+rootPageId: 60
+base: 'https://core13-typo3-formkit.ddev.site/alumni/'
+websiteTitle: 'RVU Alumni Network'
+languages:
+  -
+    title: English
+    enabled: true
+    languageId: 0
+    base: /alumni/
+    locale: en_US.UTF-8
+    navigationTitle: English
+    flag: gb
+    hreflang: en-US
+errorHandling: []
+dependencies:
+  - rzt/formkit

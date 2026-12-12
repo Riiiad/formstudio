@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+    <sheets>
+        <sGeneral>
+            <ROOT>
+                <sheetTitle>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.sheet.general</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.general.formIdentifier>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.general.formIdentifier</label>
+                        <config>
+                            <type>input</type>
+                            <size>40</size>
+                            <eval>trim</eval>
+                        </config>
+                    </settings.general.formIdentifier>
+                    <settings.general.thankYouHtml>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.general.thankYouHtml</label>
+                        <config>
+                            <type>text</type>
+                            <cols>40</cols>
+                            <rows>5</rows>
+                            <enableRichtext>1</enableRichtext>
+                        </config>
+                    </settings.general.thankYouHtml>
+                    <settings.general.floatingLabels>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.general.floatingLabels</label>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <default></default>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.general.floatingLabels.inherit</label>
+                                    <value></value>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.general.floatingLabels.enable</label>
+                                    <value>1</value>
+                                </numIndex>
+                                <numIndex index="2" type="array">
+                                    <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.general.floatingLabels.disable</label>
+                                    <value>0</value>
+                                </numIndex>
+                            </items>
+                        </config>
+                    </settings.general.floatingLabels>
+                    <settings.general.translationFile>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.general.translationFile</label>
+                        <config>
+                            <type>input</type>
+                            <size>50</size>
+                            <eval>trim</eval>
+                        </config>
+                    </settings.general.translationFile>
+                </el>
+            </ROOT>
+        </sGeneral>
+        <sEmail>
+            <ROOT>
+                <sheetTitle>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.sheet.email</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.email.recipientAddress>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.email.recipientAddress</label>
+                        <config>
+                            <type>input</type>
+                            <size>40</size>
+                            <eval>trim</eval>
+                        </config>
+                    </settings.email.recipientAddress>
+                    <settings.email.subject>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.email.subject</label>
+                        <config>
+                            <type>input</type>
+                            <size>40</size>
+                            <eval>trim</eval>
+                        </config>
+                    </settings.email.subject>
+                </el>
+            </ROOT>
+        </sEmail>
+        <sDatabase>
+            <ROOT>
+                <sheetTitle>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.sheet.database</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.database.storagePid>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.database.storagePid</label>
+                        <config>
+                            <type>group</type>
+                            <allowed>pages</allowed>
+                            <maxitems>1</maxitems>
+                            <minitems>0</minitems>
+                            <size>1</size>
+                        </config>
+                    </settings.database.storagePid>
+                </el>
+            </ROOT>
+        </sDatabase>
+        <sRedirect>
+            <ROOT>
+                <sheetTitle>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.sheet.redirect</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.redirect.target>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.redirect.target</label>
+                        <config>
+                            <type>link</type>
+                            <allowedTypes type="array">
+                                <numIndex index="0">page</numIndex>
+                                <numIndex index="1">url</numIndex>
+                            </allowedTypes>
+                        </config>
+                    </settings.redirect.target>
+                </el>
+            </ROOT>
+        </sRedirect>
+        <sDownload>
+            <ROOT>
+                <sheetTitle>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.sheet.download</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.download.fileUrl>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.download.fileUrl</label>
+                        <config>
+                            <type>link</type>
+                            <allowedTypes type="array">
+                                <numIndex index="0">file</numIndex>
+                                <numIndex index="1">url</numIndex>
+                            </allowedTypes>
+                        </config>
+                    </settings.download.fileUrl>
+                    <settings.download.buttonLabel>
+                        <label>LLL:EXT:formstudio/Resources/Private/Language/locallang.xlf:flexform.download.buttonLabel</label>
+                        <config>
+                            <type>input</type>
+                            <size>40</size>
+                            <eval>trim</eval>
+                        </config>
+                    </settings.download.buttonLabel>
+                </el>
+            </ROOT>
+        </sDownload>
+    </sheets>
+</T3DataStructure>

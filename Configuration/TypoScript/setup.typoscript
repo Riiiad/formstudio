@@ -1,0 +1,2 @@
+# Classic sys_template include for installations that do not use the Site Set "rzt/formstudio".
+@import 'EXT:formstudio/Configuration/Sets/Formstudio/setup.typoscript'

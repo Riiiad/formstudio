@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="fr" datatype="plaintext" original="EXT:formstudio/Resources/Private/Language/locallang.xlf" date="2026-10-28T00:00:00Z" product-name="formstudio">
+		<header/>
+		<body>
+			<trans-unit id="extension.title" resname="extension.title">
+				<source>FormKit Integration</source>
+				<target>Intégration FormKit</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form" resname="tx_formstudio_domain_model_form">
+				<source>FormKit Schema</source>
+				<target>Schéma FormKit</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form.title" resname="tx_formstudio_domain_model_form.title">
+				<source>Form Title</source>
+				<target>Titre du formulaire</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form.identifier" resname="tx_formstudio_domain_model_form.identifier">
+				<source>Unique Form Identifier</source>
+				<target>Identifiant unique du formulaire</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form.schema_json" resname="tx_formstudio_domain_model_form.schema_json">
+				<source>FormKit Schema (JSON)</source>
+				<target>Schéma FormKit (JSON)</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form.finishers_json" resname="tx_formstudio_domain_model_form.finishers_json">
+				<source>Finishers Configuration (JSON)</source>
+				<target>Configuration des traitements finaux (JSON)</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form.styling_json" resname="tx_formstudio_domain_model_form.styling_json">
+				<source>Styling Configuration (JSON)</source>
+				<target>Configuration de l'apparence (JSON)</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form.translation_overlay_json" resname="tx_formstudio_domain_model_form.translation_overlay_json">
+				<source>Translation Overlay (JSON)</source>
+				<target>Surcharge de traduction (JSON)</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_form.submissions" resname="tx_formstudio_domain_model_form.submissions">
+				<source>Submissions</source>
+				<target>Soumissions</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_submission" resname="tx_formstudio_domain_model_submission">
+				<source>FormStudio Submission</source>
+				<target>Soumission FormKit</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_submission.form" resname="tx_formstudio_domain_model_submission.form">
+				<source>Form</source>
+				<target>Formulaire</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_submission.payload_json" resname="tx_formstudio_domain_model_submission.payload_json">
+				<source>Sanitized Submission Payload (JSON)</source>
+				<target>Données de soumission nettoyées (JSON)</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_submission.ip_hash" resname="tx_formstudio_domain_model_submission.ip_hash">
+				<source>Client IP Hash</source>
+				<target>Empreinte IP du client</target>
+			</trans-unit>
+			<trans-unit id="tx_formstudio_domain_model_submission.retention_ttl" resname="tx_formstudio_domain_model_submission.retention_ttl">
+				<source>GDPR Retention Expiration</source>
+				<target>Expiration de conservation RGPD</target>
+			</trans-unit>
+			<trans-unit id="ctype.formstudio_form.title" resname="ctype.formstudio_form.title">
+				<source>FormStudio Form</source>
+				<target>Formulaire FormKit</target>
+			</trans-unit>
+			<trans-unit id="ctype.formstudio_form.description" resname="ctype.formstudio_form.description">
+				<source>Renders a FormKit JSON Schema form with zero-trust server validation.</source>
+				<target>Affiche un formulaire basé sur un schéma JSON FormKit avec validation serveur zero-trust.</target>
+			</trans-unit>
+			<trans-unit id="tt_content.tx_formstudio_form" resname="tt_content.tx_formstudio_form">
+				<source>FormKit Schema Record</source>
+				<target>Enregistrement de schéma FormKit</target>
+			</trans-unit>
+			<trans-unit id="tt_content.tx_formstudio_form.select" resname="tt_content.tx_formstudio_form.select">
+				<source>-- Select a FormStudio Form --</source>
+				<target>-- Sélectionner un formulaire FormKit --</target>
+			</trans-unit>
+			<trans-unit id="tt_content.tx_formstudio_overrides" resname="tt_content.tx_formstudio_overrides">
+				<source>Page-Specific Overrides (JSON)</source>
+				<target>Surcharges spécifiques à la page (JSON)</target>
+			</trans-unit>
+			<trans-unit id="flexform.sheet.general" resname="flexform.sheet.general">
+				<source>General</source>
+				<target>Général</target>
+			</trans-unit>
+			<trans-unit id="flexform.sheet.email" resname="flexform.sheet.email">
+				<source>Email Overrides</source>
+				<target>Surcharges e-mail</target>
+			</trans-unit>
+			<trans-unit id="flexform.sheet.database" resname="flexform.sheet.database">
+				<source>Database Storage</source>
+				<target>Stockage en base de données</target>
+			</trans-unit>
+			<trans-unit id="flexform.sheet.redirect" resname="flexform.sheet.redirect">
+				<source>Redirect</source>
+				<target>Redirection</target>
+			</trans-unit>
+			<trans-unit id="flexform.sheet.download" resname="flexform.sheet.download">
+				<source>Gated Download</source>
+				<target>Téléchargement protégé</target>
+			</trans-unit>
+			<trans-unit id="flexform.thankYouHtml" resname="flexform.thankYouHtml">
+				<source>Custom Thank-You Message (HTML)</source>
+				<target>Message de remerciement personnalisé (HTML)</target>
+			</trans-unit>
+			<trans-unit id="flexform.floatingLabels" resname="flexform.floatingLabels">
+				<source>Floating Labels</source>
+				<target>Étiquettes flottantes (Floating Labels)</target>
+			</trans-unit>
+			<trans-unit id="flexform.floatingLabels.inherit" resname="flexform.floatingLabels.inherit">
+				<source>Inherit from Form</source>
+				<target>Hériter du formulaire</target>
+			</trans-unit>
+			<trans-unit id="flexform.floatingLabels.enabled" resname="flexform.floatingLabels.enabled">
+				<source>Enabled</source>
+				<target>Activé</target>
+			</trans-unit>
+			<trans-unit id="flexform.floatingLabels.disabled" resname="flexform.floatingLabels.disabled">
+				<source>Disabled</source>
+				<target>Désactivé</target>
+			</trans-unit>
+			<trans-unit id="flexform.translationFile" resname="flexform.translationFile">
+				<source>XLIFF Translation Override File</source>
+				<target>Fichier de traduction XLIFF (surcharge)</target>
+			</trans-unit>
+			<trans-unit id="flexform.formIdentifier" resname="flexform.formIdentifier">
+				<source>File-Based Form Identifier (optional)</source>
+				<target>Identifiant de formulaire basé sur fichier (optionnel)</target>
+			</trans-unit>
+			<trans-unit id="flexform.email.recipientAddress" resname="flexform.email.recipientAddress">
+				<source>Override Recipient Email Address</source>
+				<target>Surcharger l'adresse e-mail du destinataire</target>
+			</trans-unit>
+			<trans-unit id="flexform.email.subject" resname="flexform.email.subject">
+				<source>Override Email Subject</source>
+				<target>Surcharger l'objet de l'e-mail</target>
+			</trans-unit>
+			<trans-unit id="flexform.database.storagePid" resname="flexform.database.storagePid">
+				<source>Override Submission Storage Page</source>
+				<target>Surcharger la page de stockage des soumissions</target>
+			</trans-unit>
+			<trans-unit id="flexform.redirect.target" resname="flexform.redirect.target">
+				<source>Override Redirect Target</source>
+				<target>Surcharger la cible de redirection</target>
+			</trans-unit>
+			<trans-unit id="flexform.download.fileUrl" resname="flexform.download.fileUrl">
+				<source>Override Download File</source>
+				<target>Surcharger le fichier à télécharger</target>
+			</trans-unit>
+			<trans-unit id="flexform.download.buttonLabel" resname="flexform.download.buttonLabel">
+				<source>Override Download Button Label</source>
+				<target>Surcharger le libellé du bouton de téléchargement</target>
+			</trans-unit>
+			<trans-unit id="flexform.general.formIdentifier" resname="flexform.general.formIdentifier">
+				<source>Form from file definition (identifier)</source>
+				<target>Formulaire issu d'une définition en fichier (identifiant)</target>
+			</trans-unit>
+			<trans-unit id="flexform.general.thankYouHtml" resname="flexform.general.thankYouHtml">
+				<source>Thank-you message (replaces the form after submit)</source>
+				<target>Message de remerciement (remplace le formulaire après l'envoi)</target>
+			</trans-unit>
+			<trans-unit id="flexform.general.floatingLabels" resname="flexform.general.floatingLabels">
+				<source>Floating labels</source>
+				<target>Libellés flottants</target>
+			</trans-unit>
+			<trans-unit id="flexform.general.floatingLabels.inherit" resname="flexform.general.floatingLabels.inherit">
+				<source>Use form setting</source>
+				<target>Utiliser le réglage du formulaire</target>
+			</trans-unit>
+			<trans-unit id="flexform.general.floatingLabels.enable" resname="flexform.general.floatingLabels.enable">
+				<source>Enable</source>
+				<target>Activer</target>
+			</trans-unit>
+			<trans-unit id="flexform.general.floatingLabels.disable" resname="flexform.general.floatingLabels.disable">
+				<source>Disable</source>
+				<target>Désactiver</target>
+			</trans-unit>
+			<trans-unit id="flexform.general.translationFile" resname="flexform.general.translationFile">
+				<source>Translation file (LLL path)</source>
+				<target>Fichier de traduction (chemin LLL)</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

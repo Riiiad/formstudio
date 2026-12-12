@@ -1,0 +1,8 @@
+# cat=encryption; type=string; label=Dedicated Encryption Key (optional): Dedicated secret for encrypting form submissions (falls back to TYPO3_CONF_VARS.SYS.encryptionKey if empty).
+encryption.key =
+
+# cat=encryption; type=string; label=Active Encryption Key ID: Key identifier written into fkenc:v2:<keyId>:... envelopes for key rotation (e.g. default or 2026-q4).
+encryption.keyId = default
+
+# cat=encryption; type=string; label=Previous Encryption Keys (optional): Comma-separated keyId:secret pairs or JSON map of retired keys kept for decrypting older submissions.
+encryption.previousKeys =

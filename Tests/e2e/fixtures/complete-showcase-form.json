@@ -1,0 +1,165 @@
+{
+  "title": "E2E Complete Showcase",
+  "identifier": "e2e-complete-showcase",
+  "schema": [
+    {
+      "id": "node_fullname",
+      "$formkit": "text",
+      "name": "full_name",
+      "label": "Full Name",
+      "placeholder": "e.g. Jane Doe",
+      "help": "Please enter your legal first and last name.",
+      "validation": "required|length:2,100",
+      "if": ""
+    },
+    {
+      "id": "node_email",
+      "$formkit": "email",
+      "name": "email_address",
+      "label": "Email Address",
+      "placeholder": "jane.doe@example.org",
+      "help": "We will send your confirmation to this address.",
+      "validation": "required|email"
+    },
+    {
+      "id": "node_attendees",
+      "$formkit": "number",
+      "name": "attendees",
+      "label": "Number of Participants",
+      "value": 1,
+      "help": "Between 1 and 20 attendees allowed.",
+      "validation": "required|min:1"
+    },
+    {
+      "id": "node_department",
+      "$formkit": "select",
+      "name": "department",
+      "label": "Inquiry Department",
+      "placeholder": "-- Select a department --",
+      "options": [
+        {
+          "label": "Admissions & Enrollment",
+          "value": "admissions"
+        },
+        {
+          "label": "Academic Affairs",
+          "value": "academic"
+        },
+        {
+          "label": "Career & Alumni Services",
+          "value": "career"
+        },
+        {
+          "label": "IT Support & Services",
+          "value": "it_support"
+        }
+      ],
+      "validation": "required"
+    },
+    {
+      "id": "node_contact_pref",
+      "$formkit": "radio",
+      "name": "preferred_contact",
+      "label": "Preferred Contact Channel",
+      "options": [
+        {
+          "label": "Email",
+          "value": "email"
+        },
+        {
+          "label": "Phone",
+          "value": "phone"
+        }
+      ],
+      "value": "email",
+      "validation": "required"
+    },
+    {
+      "id": "node_address_group",
+      "$formkit": "group",
+      "name": "address",
+      "label": "Mailing Address",
+      "children": [
+        {
+          "id": "node_street",
+          "$formkit": "text",
+          "name": "street",
+          "label": "Street & House Number",
+          "validation": "required"
+        },
+        {
+          "id": "node_city",
+          "$formkit": "text",
+          "name": "city",
+          "label": "City",
+          "validation": "required"
+        },
+        {
+          "id": "node_zip",
+          "$formkit": "text",
+          "name": "zip_code",
+          "label": "Postal / ZIP Code",
+          "validation": "required"
+        }
+      ]
+    },
+    {
+      "id": "node_attachment",
+      "$formkit": "file",
+      "name": "documents",
+      "label": "Upload Supporting Documents (PDF, PNG, JPG)",
+      "help": "Maximum file size 10MB.",
+      "validation": "mime:application/pdf,image/png,image/jpeg",
+      "maxSize": 10485760
+    },
+    {
+      "id": "node_message",
+      "$formkit": "textarea",
+      "name": "message",
+      "label": "Detailed Message",
+      "placeholder": "Write your detailed questions or remarks here...",
+      "help": "Minimum 10 characters.",
+      "validation": "required|length:10,2000"
+    },
+    {
+      "id": "node_consent",
+      "$formkit": "checkbox",
+      "name": "privacy_consent",
+      "label": "I have read and accept the Privacy Policy (GDPR / DSGVO).",
+      "validation": "accepted"
+    },
+    {
+      "id": "node_captcha",
+      "$formkit": "altcha",
+      "name": "security_check",
+      "label": "Security Verification (ALTCHA Proof-of-Work)",
+      "help": "Privacy-friendly cryptographic proof-of-work spam protection.",
+      "validation": "required|altcha"
+    }
+  ],
+  "finishers": [
+    {
+      "type": "database",
+      "retentionDays": 30,
+      "storagePid": ""
+    },
+    {
+      "type": "email",
+      "recipientAddress": "admissions@rvu.example.org",
+      "senderAddress": "noreply@rvu.example.org",
+      "subject": "New Complete FormKit Showcase Submission",
+      "attachUploads": true
+    }
+  ],
+  "styling": {
+    "floatingLabels": false,
+    "labelLayout": "stacked",
+    "density": "comfortable",
+    "radius": "rounded",
+    "surface": "clean",
+    "accentColor": "#1d4ed8",
+    "submitAlign": "left",
+    "submitLabel": "",
+    "customFormClass": ""
+  }
+}

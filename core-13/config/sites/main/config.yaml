@@ -1,0 +1,28 @@
+# Test site of the development instance.
+rootPageId: 1
+base: 'https://core13-formstudio.ddev.site/'
+websiteTitle: 'Rhine Valley University'
+languages:
+  -
+    title: English
+    enabled: true
+    languageId: 0
+    base: /
+    locale: en_US.UTF-8
+    navigationTitle: English
+    flag: gb
+    hreflang: en-US
+  -
+    title: Deutsch
+    enabled: true
+    languageId: 1
+    base: /de/
+    locale: de_DE.UTF-8
+    navigationTitle: Deutsch
+    flag: de
+    hreflang: de-DE
+    fallbackType: strict
+    fallbacks: ''
+errorHandling: []
+dependencies:
+  - rzt/formstudio

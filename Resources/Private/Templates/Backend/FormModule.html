@@ -1,0 +1,31 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <div
+        id="formstudio-backend-builder-app"
+        class="formstudio-builder-root"
+        data-page-id="{pageId}"
+        data-initial-mode="{initialMode}"
+        data-ajax-endpoints="{ajaxEndpointsJson}"
+        data-layout-presets="{layoutPresetsJson}"
+        data-custom-finishers="{customFinishersJson}"
+        data-custom-inputs="{customInputsJson}"
+        data-custom-templates="{customTemplatesJson}"
+        data-builder-config="{builderConfigJson}"
+        data-extra-workspaces="{extraWorkspacesJson}"
+        data-site-languages="{siteLanguagesJson}"
+        data-initial-forms="{forms -> f:format.json()}"
+    >
+        <div class="p-4 text-muted">
+            <f:translate key="LLL:EXT:formstudio/Resources/Private/Language/locallang_builder.xlf:formstudio.module.loading">Loading FormStudio Visual Schema Builder...</f:translate>
+        </div>
+    </div>
+</f:section>
+
+</html>

@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - '[0-9]*.[0-9]*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package, GitHub Release & TER Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Validate release version across metadata files
+        id: version
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          if ! [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag '${TAG}' is not a valid semver release (expected X.Y.Z or vX.Y.Z)."
+            exit 1
+          fi
+
+          EXT_EMCONF_VERSION=$(php -r '$_EXTKEY = "formstudio"; require "ext_emconf.php"; echo $EM_CONF["formstudio"]["version"] ?? "";')
+          COMPOSER_VERSION=$(php -r '$c = json_decode(file_get_contents("composer.json"), true); echo $c["extra"]["typo3/cms"]["version"] ?? "";')
+          GUIDES_VERSION=$(php -r '$x = simplexml_load_file("Documentation/guides.xml"); echo (string)($x->project["release"] ?? "");')
+
+          echo "Tag version:        ${VERSION}"
+          echo "ext_emconf.php:     ${EXT_EMCONF_VERSION}"
+          echo "composer.json:      ${COMPOSER_VERSION}"
+          echo "guides.xml release: ${GUIDES_VERSION}"
+
+          for pair in "ext_emconf.php:${EXT_EMCONF_VERSION}" "composer.json:${COMPOSER_VERSION}" "Documentation/guides.xml:${GUIDES_VERSION}"; do
+            FILE="${pair%%:*}"
+            ACTUAL="${pair#*:}"
+            if [ "${ACTUAL}" != "${VERSION}" ]; then
+              echo "::error file=${FILE}::Version mismatch: ${FILE} has '${ACTUAL}', expected '${VERSION}'."
+              exit 1
+            fi
+          done
+
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "zip=formstudio_${VERSION}.zip" >> "${GITHUB_OUTPUT}"
+
+      - name: Verify documentation renders cleanly
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/project" \
+            ghcr.io/typo3-documentation/render-guides:latest \
+            --config=Documentation \
+            --output=Documentation-GENERATED-temp \
+            --fail-on-log
+
+      - name: Build clean TER/release ZIP archive
+        run: |
+          set -euo pipefail
+          ZIP="${{ steps.version.outputs.zip }}"
+          git archive --format=zip --output="${ZIP}" HEAD
+          ls -lh "${ZIP}"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "${{ steps.version.outputs.zip }}" \
+            --title "FormStudio ${{ steps.version.outputs.version }}" \
+            --generate-notes
+
+      - name: Publish to TYPO3 Extension Repository (TER)
+        env:
+          TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TYPO3_API_TOKEN:-}" ]; then
+            echo "TYPO3_API_TOKEN secret is not set; skipping TER upload."
+            exit 0
+          fi
+          composer global require typo3/tailor --no-interaction
+          TAILOR_BIN="$(composer global config bin-dir --absolute)/tailor"
+          COMMENT="Release ${{ steps.version.outputs.version }}"
+          "${TAILOR_BIN}" ter:publish "${{ steps.version.outputs.version }}" --comment "${COMMENT}" --path "${{ github.workspace }}"

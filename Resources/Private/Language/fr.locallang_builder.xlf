@@ -1,0 +1,1384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="fr" datatype="plaintext" original="EXT:formstudio/Resources/Private/Language/locallang_builder.xlf" date="2026-10-28T00:00:00Z" product-name="formstudio">
+		<header/>
+		<body>
+			<trans-unit id="formstudio.module.title" resname="formstudio.module.title">
+				<source>FormStudio Visual Schema Builder</source>
+				<target>Constructeur visuel de schémas FormKit</target>
+			</trans-unit>
+			<trans-unit id="formstudio.module.loading" resname="formstudio.module.loading">
+				<source>Loading FormStudio Visual Schema Builder...</source>
+				<target>Chargement du constructeur visuel de schémas FormKit...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.mode.builder" resname="formstudio.mode.builder">
+				<source>Builder</source>
+				<target>Constructeur</target>
+			</trans-unit>
+			<trans-unit id="formstudio.mode.styling" resname="formstudio.mode.styling">
+				<source>Styling</source>
+				<target>Apparence</target>
+			</trans-unit>
+			<trans-unit id="formstudio.mode.finishers" resname="formstudio.mode.finishers">
+				<source>Finishers</source>
+				<target>Traitements finaux</target>
+			</trans-unit>
+			<trans-unit id="formstudio.mode.submissions" resname="formstudio.mode.submissions">
+				<source>Submissions</source>
+				<target>Soumissions</target>
+			</trans-unit>
+			<trans-unit id="formstudio.mode.ai" resname="formstudio.mode.ai">
+				<source>AI Generator</source>
+				<target>Générateur IA</target>
+			</trans-unit>
+			<trans-unit id="formstudio.layout.col12" resname="formstudio.layout.col12">
+				<source>Full width (100%)</source>
+				<target>Pleine largeur (100 %)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.layout.col6" resname="formstudio.layout.col6">
+				<source>Half width (50%)</source>
+				<target>Demi-largeur (50 %)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.layout.inline" resname="formstudio.layout.inline">
+				<source>Inline choices (horizontal)</source>
+				<target>Choix en ligne (horizontal)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.a11y.missing_label" resname="formstudio.a11y.missing_label">
+				<source>WCAG 2.2 AA Violation: Interactive input "%s" (%s) lacks a visible "label" or explicit "aria-label".</source>
+				<target>Violation WCAG 2.2 AA : le champ interactif « %s » (%s) ne possède ni « label » visible ni « aria-label » explicite.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.a11y.placeholder_without_label" resname="formstudio.a11y.placeholder_without_label">
+				<source>WCAG 2.2 AA Warning: Input "%s" uses placeholder text without a visible label.</source>
+				<target>Avertissement WCAG 2.2 AA : le champ « %s » utilise un texte indicatif (placeholder) sans libellé visible.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.unauthorized" resname="formstudio.error.unauthorized">
+				<source>Unauthorized backend access.</source>
+				<target>Accès backend non autorisé.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.unauthorized_pid" resname="formstudio.error.unauthorized_pid">
+				<source>Unauthorized access to target storage page.</source>
+				<target>Accès non autorisé au dossier de stockage cible.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.unauthorized_record" resname="formstudio.error.unauthorized_record">
+				<source>Unauthorized access to existing form record.</source>
+				<target>Accès non autorisé à l'enregistrement de formulaire existant.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.invalid_form_uid" resname="formstudio.error.invalid_form_uid">
+				<source>Invalid form UID.</source>
+				<target>UID de formulaire invalide.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.form_not_found" resname="formstudio.error.form_not_found">
+				<source>Form record not found.</source>
+				<target>Enregistrement de formulaire introuvable.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.disallowed_schema" resname="formstudio.error.disallowed_schema">
+				<source>Schema contains disallowed elements or attributes.</source>
+				<target>Le schéma contient des éléments ou des attributs non autorisés.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.save_failed" resname="formstudio.error.save_failed">
+				<source>Failed to save form schema.</source>
+				<target>Échec de l'enregistrement du schéma de formulaire.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.ai_prompt_empty" resname="formstudio.error.ai_prompt_empty">
+				<source>Please enter a form description prompt.</source>
+				<target>Veuillez saisir une description du formulaire.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.ai_prompt_too_long" resname="formstudio.error.ai_prompt_too_long">
+				<source>Prompt exceeds maximum allowed length of %d characters.</source>
+				<target>La requête dépasse la longueur maximale autorisée de %d caractères.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.ai_failed" resname="formstudio.error.ai_failed">
+				<source>AI schema generation failed. Please check the TYPO3 log or AI configuration.</source>
+				<target>La génération du schéma par IA a échoué. Veuillez consulter les journaux TYPO3 ou la configuration IA.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.ai_schema_unusable" resname="formstudio.error.ai_schema_unusable">
+				<source>The model did not follow the FormKit schema format. Set the AI prompt profile to "generic" or use a stronger model.</source>
+				<target>Le modèle n'a pas respecté le format de schéma FormKit. Définissez le profil de prompt IA sur "generic" ou utilisez un modèle plus performant.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.invalid_submission_uid" resname="formstudio.error.invalid_submission_uid">
+				<source>Invalid submission UID.</source>
+				<target>UID de soumission invalide.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.submission_not_found" resname="formstudio.error.submission_not_found">
+				<source>Submission record not found.</source>
+				<target>Enregistrement de soumission introuvable.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.file_not_found" resname="formstudio.error.file_not_found">
+				<source>The requested file could not be found in this submission.</source>
+				<target>Le fichier demandé est introuvable dans cette soumission.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.zip_unavailable" resname="formstudio.error.zip_unavailable">
+				<source>ZIP export is not available because the PHP zip extension is not installed.</source>
+				<target>L'export ZIP n'est pas disponible car l'extension PHP zip n'est pas installée.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.decrypt_failed" resname="formstudio.error.decrypt_failed">
+				<source>Unable to decrypt payload</source>
+				<target>Impossible de déchiffrer les données</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.identifier_conflict" resname="formstudio.error.identifier_conflict">
+				<source>A form with identifier "%s" already exists. Please choose another identifier.</source>
+				<target>Un formulaire avec l'identifiant « %s » existe déjà. Veuillez choisir un autre identifiant.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.read_only_form" resname="formstudio.error.read_only_form">
+				<source>File-based forms are read-only. Clone the form to the database to edit it.</source>
+				<target>Les formulaires basés sur fichier sont en lecture seule. Clonez le formulaire en base de données pour le modifier.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.form.untitled" resname="formstudio.form.untitled">
+				<source>Untitled Form</source>
+				<target>Formulaire sans titre</target>
+			</trans-unit>
+			<trans-unit id="formstudio.csv.uid" resname="formstudio.csv.uid">
+				<source>UID</source>
+				<target>UID</target>
+			</trans-unit>
+			<trans-unit id="formstudio.csv.form" resname="formstudio.csv.form">
+				<source>Form</source>
+				<target>Formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.csv.storage_pid" resname="formstudio.csv.storage_pid">
+				<source>Storage PID</source>
+				<target>PID de stockage</target>
+			</trans-unit>
+			<trans-unit id="formstudio.csv.submitted_at" resname="formstudio.csv.submitted_at">
+				<source>Submitted At (UTC)</source>
+				<target>Soumis le (UTC)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.csv.retention_expires" resname="formstudio.csv.retention_expires">
+				<source>Retention Expires (UTC)</source>
+				<target>Expiration de conservation (UTC)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.csv.encrypted" resname="formstudio.csv.encrypted">
+				<source>Encrypted</source>
+				<target>Chiffré</target>
+			</trans-unit>
+			<trans-unit id="formstudio.csv.no_ttl" resname="formstudio.csv.no_ttl">
+				<source>No TTL</source>
+				<target>Aucune durée</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.yes" resname="formstudio.common.yes">
+				<source>Yes</source>
+				<target>Oui</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.no" resname="formstudio.common.no">
+				<source>No</source>
+				<target>Non</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.save" resname="formstudio.common.save">
+				<source>Save</source>
+				<target>Enregistrer</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.cancel" resname="formstudio.common.cancel">
+				<source>Cancel</source>
+				<target>Annuler</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.delete" resname="formstudio.common.delete">
+				<source>Delete</source>
+				<target>Supprimer</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.add" resname="formstudio.common.add">
+				<source>Add</source>
+				<target>Ajouter</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.close" resname="formstudio.common.close">
+				<source>Close</source>
+				<target>Fermer</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.apply" resname="formstudio.common.apply">
+				<source>Apply</source>
+				<target>Appliquer</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.search" resname="formstudio.common.search">
+				<source>Search</source>
+				<target>Rechercher</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.loading" resname="formstudio.common.loading">
+				<source>Loading...</source>
+				<target>Chargement...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.reset" resname="formstudio.common.reset">
+				<source>Reset</source>
+				<target>Réinitialiser</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.select_form" resname="formstudio.builder.select_form">
+				<source>Select form</source>
+				<target>Sélectionner un formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.new_form" resname="formstudio.builder.new_form">
+				<source>New Form</source>
+				<target>Nouveau formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.properties" resname="formstudio.builder.properties">
+				<source>Form Properties</source>
+				<target>Propriétés du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.save_schema" resname="formstudio.builder.save_schema">
+				<source>Save</source>
+				<target>Enregistrer</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.fullscreen" resname="formstudio.builder.fullscreen">
+				<source>Full screen</source>
+				<target>Plein écran</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.fullscreen_exit" resname="formstudio.builder.fullscreen_exit">
+				<source>Exit full screen</source>
+				<target>Quitter le plein écran</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.zoom" resname="formstudio.builder.zoom">
+				<source>Zoom</source>
+				<target>Zoom</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.zoom_fit" resname="formstudio.builder.zoom_fit">
+				<source>Fit width</source>
+				<target>Adapter à la largeur</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.inspector_resize" resname="formstudio.builder.inspector_resize">
+				<source>Resize inspector (arrow keys)</source>
+				<target>Redimensionner l'inspecteur (touches fléchées)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.inspector_collapse" resname="formstudio.builder.inspector_collapse">
+				<source>Collapse inspector</source>
+				<target>Réduire l'inspecteur</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.inspector_expand" resname="formstudio.builder.inspector_expand">
+				<source>Expand inspector</source>
+				<target>Développer l'inspecteur</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.inspector_rail" resname="formstudio.builder.inspector_rail">
+				<source>Inspector</source>
+				<target>Inspecteur</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.more_actions" resname="formstudio.builder.more_actions">
+				<source>More form actions</source>
+				<target>Autres actions du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.pick_link" resname="formstudio.builder.pick_link">
+				<source>Link</source>
+				<target>Lien</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.saving" resname="formstudio.builder.saving">
+				<source>Saving...</source>
+				<target>Enregistrement...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.saved" resname="formstudio.builder.saved">
+				<source>Form "%s" saved (UID %d).</source>
+				<target>Formulaire « %s » enregistré (UID %d).</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.delete_form" resname="formstudio.builder.delete_form">
+				<source>Delete Form</source>
+				<target>Supprimer le formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.read_only_file" resname="formstudio.builder.read_only_file">
+				<source>File (Read-only)</source>
+				<target>Fichier (Lecture seule)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.clone_to_db" resname="formstudio.builder.clone_to_db">
+				<source>Clone to Database</source>
+				<target>Cloner en base de données</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.cloned" resname="formstudio.builder.cloned">
+				<source>Cloned "%s" to database (UID %d).</source>
+				<target>Formulaire « %s » cloné en base de données (UID %d).</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.hidden_badge" resname="formstudio.builder.hidden_badge">
+				<source>Hidden</source>
+				<target>Masqué</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.design" resname="formstudio.builder.design">
+				<source>Design</source>
+				<target>Conception</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.live_preview" resname="formstudio.builder.live_preview">
+				<source>Live Preview</source>
+				<target>Aperçu en direct</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.add_element" resname="formstudio.builder.add_element">
+				<source>Add Element</source>
+				<target>Ajouter un élément</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.empty_canvas" resname="formstudio.builder.empty_canvas">
+				<source>No fields yet. Click "Add Element" to build your form.</source>
+				<target>Aucun champ pour le moment. Cliquez sur « Ajouter un élément » pour créer votre formulaire.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.inspector_empty" resname="formstudio.builder.inspector_empty">
+				<source>Select a field on the canvas to configure its properties.</source>
+				<target>Sélectionnez un champ sur le canevas pour configurer ses propriétés.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.tab.settings" resname="formstudio.builder.tab.settings">
+				<source>Settings</source>
+				<target>Paramètres</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.tab.validation" resname="formstudio.builder.tab.validation">
+				<source>Validation</source>
+				<target>Validation</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.tab.conditions" resname="formstudio.builder.tab.conditions">
+				<source>Conditions</source>
+				<target>Conditions</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.tab.json" resname="formstudio.builder.tab.json">
+				<source>JSON</source>
+				<target>JSON</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.language_label" resname="formstudio.builder.language_label">
+				<source>Language</source>
+				<target>Langue</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.language_default" resname="formstudio.builder.language_default">
+				<source>Default (Base)</source>
+				<target>Par défaut (Base)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.language_add_custom" resname="formstudio.builder.language_add_custom">
+				<source>Add custom locale...</source>
+				<target>Ajouter une locale personnalisée...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_title" resname="formstudio.builder.translations_title">
+				<source>Translations (%s)</source>
+				<target>Traductions (%s)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_hint" resname="formstudio.builder.translations_hint">
+				<source>Override form title, submit button, field labels, placeholders, help text, option labels, and finisher texts for "%s". Leave blank to inherit the default value.</source>
+				<target>Surchargez le titre du formulaire, le bouton d'envoi, les libellés des champs, les textes indicatifs, les textes d'aide, les libellés d'options et les textes des traitements finaux pour « %s ». Laissez vide pour hériter de la valeur par défaut.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_clear" resname="formstudio.builder.translations_clear">
+				<source>Clear Language Overrides</source>
+				<target>Effacer les surcharges de langue</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_form_section" resname="formstudio.builder.translations_form_section">
+				<source>Form &amp; Submit Button</source>
+				<target>Formulaire &amp; bouton d'envoi</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_fields_section" resname="formstudio.builder.translations_fields_section">
+				<source>Fields</source>
+				<target>Champs</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_finishers_section" resname="formstudio.builder.translations_finishers_section">
+				<source>Finishers</source>
+				<target>Traitements finaux</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_base_value" resname="formstudio.builder.translations_base_value">
+				<source>Default: %s</source>
+				<target>Par défaut : %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_file_label" resname="formstudio.builder.translations_file_label">
+				<source>Optional XLIFF Translation File</source>
+				<target>Fichier de traduction XLIFF optionnel</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translations_file_placeholder" resname="formstudio.builder.translations_file_placeholder">
+				<source>EXT:my_sitepackage/Resources/Private/Language/locallang_form.xlf</source>
+				<target>EXT:my_sitepackage/Resources/Private/Language/locallang_form.xlf</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_label" resname="formstudio.builder.field_label">
+				<source>Label</source>
+				<target>Libellé</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_name" resname="formstudio.builder.field_name">
+				<source>Field Name (key)</source>
+				<target>Nom du champ (clé)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_placeholder" resname="formstudio.builder.field_placeholder">
+				<source>Placeholder</source>
+				<target>Texte indicatif</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_help" resname="formstudio.builder.field_help">
+				<source>Help Text</source>
+				<target>Texte d'aide</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_label_html" resname="formstudio.builder.field_label_html">
+				<source>Rich Label HTML</source>
+				<target>Libellé enrichi (HTML)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_inner_html" resname="formstudio.builder.field_inner_html">
+				<source>Notice HTML Content</source>
+				<target>Contenu HTML d'information</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_next_label" resname="formstudio.builder.field_next_label">
+				<source>Next Button Label</source>
+				<target>Libellé du bouton Suivant</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_prev_label" resname="formstudio.builder.field_prev_label">
+				<source>Previous Button Label</source>
+				<target>Libellé du bouton Retour</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_options" resname="formstudio.builder.field_options">
+				<source>Options</source>
+				<target>Options</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.field_layout" resname="formstudio.builder.field_layout">
+				<source>Layout Class</source>
+				<target>Classe de mise en page</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.a11y_ready" resname="formstudio.builder.a11y_ready">
+				<source>WCAG 2.2 AA Ready</source>
+				<target>Conforme WCAG 2.2 AA</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.a11y_errors" resname="formstudio.builder.a11y_errors">
+				<source>%d Accessibility Errors</source>
+				<target>%d erreurs d'accessibilité</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.a11y_warnings" resname="formstudio.builder.a11y_warnings">
+				<source>%d Warnings</source>
+				<target>%d avertissements</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.title" resname="formstudio.finishers.title">
+				<source>Post-Submission Finishers</source>
+				<target>Traitements après soumission</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.add" resname="formstudio.finishers.add">
+				<source>Add Finisher</source>
+				<target>Ajouter un traitement</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.empty" resname="formstudio.finishers.empty">
+				<source>No finishers configured yet.</source>
+				<target>Aucun traitement configuré pour le moment.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.email" resname="formstudio.finishers.email">
+				<source>Email Notification</source>
+				<target>Notification par e-mail</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.database" resname="formstudio.finishers.database">
+				<source>Database Storage (GDPR)</source>
+				<target>Stockage en base de données (RGPD)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.redirect" resname="formstudio.finishers.redirect">
+				<source>Page / URL Redirect</source>
+				<target>Redirection vers page / URL</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.webhook" resname="formstudio.finishers.webhook">
+				<source>Webhook (HTTP POST)</source>
+				<target>Webhook (HTTP POST)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.download" resname="formstudio.finishers.download">
+				<source>Gated File Download</source>
+				<target>Téléchargement de fichier protégé</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.subject" resname="formstudio.finishers.subject">
+				<source>Subject</source>
+				<target>Objet</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.button_label" resname="formstudio.finishers.button_label">
+				<source>Download Button Label</source>
+				<target>Libellé du bouton de téléchargement</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.message_html" resname="formstudio.finishers.message_html">
+				<source>Confirmation Message (HTML)</source>
+				<target>Message de confirmation (HTML)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.styling.title" resname="formstudio.styling.title">
+				<source>Form Styling &amp; Appearance</source>
+				<target>Style et apparence du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.styling.subtitle" resname="formstudio.styling.subtitle">
+				<source>Configure layout, density, accent color, and submit button presentation.</source>
+				<target>Configurez la disposition, la densité, la couleur d'accentuation et la présentation du bouton d'envoi.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.styling.submit_label" resname="formstudio.styling.submit_label">
+				<source>Submit Button Label</source>
+				<target>Libellé du bouton d'envoi</target>
+			</trans-unit>
+			<trans-unit id="formstudio.styling.reset_defaults" resname="formstudio.styling.reset_defaults">
+				<source>Reset to Defaults</source>
+				<target>Réinitialiser par défaut</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.title" resname="formstudio.submissions.title">
+				<source>Form Submissions</source>
+				<target>Soumissions de formulaires</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.all_forms" resname="formstudio.submissions.all_forms">
+				<source>All Forms</source>
+				<target>Tous les formulaires</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.search_placeholder" resname="formstudio.submissions.search_placeholder">
+				<source>Search submissions...</source>
+				<target>Rechercher des soumissions...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.refresh" resname="formstudio.submissions.refresh">
+				<source>Refresh</source>
+				<target>Actualiser</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.export_csv" resname="formstudio.submissions.export_csv">
+				<source>Export CSV</source>
+				<target>Exporter en CSV</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.export_json" resname="formstudio.submissions.export_json">
+				<source>Export JSON</source>
+				<target>Exporter en JSON</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.empty" resname="formstudio.submissions.empty">
+				<source>No submissions found.</source>
+				<target>Aucune soumission trouvée.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.encrypted" resname="formstudio.submissions.encrypted">
+				<source>Encrypted</source>
+				<target>Chiffré</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.plaintext" resname="formstudio.submissions.plaintext">
+				<source>Plaintext</source>
+				<target>Texte brut</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.title" resname="formstudio.validation.title">
+				<source>Validation Rules</source>
+				<target>Règles de validation</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.required" resname="formstudio.validation.required">
+				<source>Required</source>
+				<target>Obligatoire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.add_rule" resname="formstudio.validation.add_rule">
+				<source>Add Rule</source>
+				<target>Ajouter une règle</target>
+			</trans-unit>
+			<trans-unit id="formstudio.conditions.title" resname="formstudio.conditions.title">
+				<source>Conditional Visibility</source>
+				<target>Visibilité conditionnelle</target>
+			</trans-unit>
+			<trans-unit id="formstudio.conditions.always_visible" resname="formstudio.conditions.always_visible">
+				<source>Always visible</source>
+				<target>Toujours visible</target>
+			</trans-unit>
+			<trans-unit id="formstudio.conditions.add_rule" resname="formstudio.conditions.add_rule">
+				<source>Add Condition</source>
+				<target>Ajouter une condition</target>
+			</trans-unit>
+			<trans-unit id="formstudio.templates.title" resname="formstudio.templates.title">
+				<source>Start with a Template</source>
+				<target>Commencer avec un modèle</target>
+			</trans-unit>
+			<trans-unit id="formstudio.templates.blank" resname="formstudio.templates.blank">
+				<source>Blank Form</source>
+				<target>Formulaire vierge</target>
+			</trans-unit>
+			<trans-unit id="formstudio.templates.use" resname="formstudio.templates.use">
+				<source>Use Template</source>
+				<target>Utiliser le modèle</target>
+			</trans-unit>
+			<trans-unit id="formstudio.ai.title" resname="formstudio.ai.title">
+				<source>AI Form Schema Generator</source>
+				<target>Générateur de schéma de formulaire IA</target>
+			</trans-unit>
+			<trans-unit id="formstudio.ai.generate" resname="formstudio.ai.generate">
+				<source>Generate Form Schema</source>
+				<target>Générer le schéma du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.ai.generating" resname="formstudio.ai.generating">
+				<source>Generating...</source>
+				<target>Génération en cours...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.ai.load_new" resname="formstudio.ai.load_new">
+				<source>Open as New Form</source>
+				<target>Ouvrir comme nouveau formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.ai.replace_current" resname="formstudio.ai.replace_current">
+				<source>Replace Current Form</source>
+				<target>Remplacer le formulaire actuel</target>
+			</trans-unit>
+			<trans-unit id="formstudio.palette.title" resname="formstudio.palette.title">
+				<source>Add Form Element</source>
+				<target>Ajouter un élément de formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.palette.search" resname="formstudio.palette.search">
+				<source>Filter elements...</source>
+				<target>Filtrer les éléments...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.properties.title" resname="formstudio.properties.title">
+				<source>Form Properties</source>
+				<target>Propriétés du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.properties.form_title" resname="formstudio.properties.form_title">
+				<source>Form Title</source>
+				<target>Titre du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.properties.identifier" resname="formstudio.properties.identifier">
+				<source>Unique Identifier</source>
+				<target>Identifiant unique</target>
+			</trans-unit>
+			<trans-unit id="formstudio.properties.storage_pid" resname="formstudio.properties.storage_pid">
+				<source>Storage Folder PID</source>
+				<target>PID du dossier de stockage</target>
+			</trans-unit>
+			<trans-unit id="formstudio.mode.overview" resname="formstudio.mode.overview">
+				<source>Forms</source>
+				<target>Formulaires</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.duplicate_field_names" resname="formstudio.error.duplicate_field_names">
+				<source>Field names must be unique within their group. Duplicates: %s</source>
+				<target>Les noms de champs doivent être uniques au sein de leur groupe. Doublons : %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.import_invalid" resname="formstudio.error.import_invalid">
+				<source>The form definition is invalid. Expected an object with a "schema" list.</source>
+				<target>La définition du formulaire est invalide. Un objet avec une liste « schema » est attendu.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.import_too_large" resname="formstudio.error.import_too_large">
+				<source>The import file is too large (maximum 1 MiB).</source>
+				<target>Le fichier d'import est trop volumineux (maximum 1 Mio).</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.invalid_date" resname="formstudio.error.invalid_date">
+				<source>Invalid date. Use the format YYYY-MM-DD.</source>
+				<target>Date invalide. Utilisez le format AAAA-MM-JJ.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.too_many_uids" resname="formstudio.error.too_many_uids">
+				<source>Too many submissions selected (maximum %s).</source>
+				<target>Trop de soumissions sélectionnées (maximum %s).</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.ok" resname="formstudio.common.ok">
+				<source>OK</source>
+				<target>OK</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.previous" resname="formstudio.common.previous">
+				<source>Previous</source>
+				<target>Précédent</target>
+			</trans-unit>
+			<trans-unit id="formstudio.common.next" resname="formstudio.common.next">
+				<source>Next</source>
+				<target>Suivant</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.history" resname="formstudio.builder.history">
+				<source>Undo and redo</source>
+				<target>Annuler et rétablir</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.undo" resname="formstudio.builder.undo">
+				<source>Undo</source>
+				<target>Annuler</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.redo" resname="formstudio.builder.redo">
+				<source>Redo</source>
+				<target>Rétablir</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.unsaved_changes" resname="formstudio.builder.unsaved_changes">
+				<source>Unsaved changes</source>
+				<target>Modifications non enregistrées</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.discard_title" resname="formstudio.builder.discard_title">
+				<source>Discard unsaved changes?</source>
+				<target>Abandonner les modifications non enregistrées ?</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.discard_message" resname="formstudio.builder.discard_message">
+				<source>Your changes to "%s" have not been saved.</source>
+				<target>Vos modifications de « %s » n'ont pas été enregistrées.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.discard_confirm" resname="formstudio.builder.discard_confirm">
+				<source>Discard changes</source>
+				<target>Abandonner les modifications</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.duplicate_name_hint" resname="formstudio.builder.duplicate_name_hint">
+				<source>Field name "%s" is already used in this section.</source>
+				<target>Le nom de champ « %s » est déjà utilisé dans cette section.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.duplicate_name_badge" resname="formstudio.builder.duplicate_name_badge">
+				<source>Duplicate name</source>
+				<target>Nom en double</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.save_blocked" resname="formstudio.builder.save_blocked">
+				<source>Save blocked</source>
+				<target>Enregistrement bloqué</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.save_blocked_a11y" resname="formstudio.builder.save_blocked_a11y">
+				<source>Save blocked: Resolve WCAG 2.2 AA accessibility errors before saving.</source>
+				<target>Enregistrement bloqué : corrigez les erreurs d'accessibilité WCAG 2.2 AA avant d'enregistrer.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.save_blocked_duplicates" resname="formstudio.builder.save_blocked_duplicates">
+				<source>Field names must be unique within a section. Duplicates: %s</source>
+				<target>Les noms de champ doivent être uniques dans une section. Doublons : %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.save_failed" resname="formstudio.builder.save_failed">
+				<source>Save failed</source>
+				<target>Échec de l'enregistrement</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.save_success_title" resname="formstudio.builder.save_success_title">
+				<source>Form saved</source>
+				<target>Formulaire enregistré</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.clone_failed" resname="formstudio.builder.clone_failed">
+				<source>Clone failed</source>
+				<target>Échec du clonage</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.clone_success_title" resname="formstudio.builder.clone_success_title">
+				<source>Form cloned</source>
+				<target>Formulaire cloné</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.delete_confirm" resname="formstudio.builder.delete_confirm">
+				<source>Delete form "%s" (#%s)? This cannot be undone.</source>
+				<target>Supprimer le formulaire « %s » (#%s) ? Cette action est irréversible.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.delete_failed" resname="formstudio.builder.delete_failed">
+				<source>Delete failed</source>
+				<target>Échec de la suppression</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.delete_success_title" resname="formstudio.builder.delete_success_title">
+				<source>Form deleted</source>
+				<target>Formulaire supprimé</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.load_failed" resname="formstudio.builder.load_failed">
+				<source>Loading the form failed</source>
+				<target>Échec du chargement du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.load_success_title" resname="formstudio.builder.load_success_title">
+				<source>Form loaded</source>
+				<target>Formulaire chargé</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.json_edit_toggle" resname="formstudio.builder.json_edit_toggle">
+				<source>Edit JSON (advanced)</source>
+				<target>Modifier le JSON (avancé)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.json_editor_label" resname="formstudio.builder.json_editor_label">
+				<source>Form schema JSON</source>
+				<target>JSON du schéma du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.json_apply" resname="formstudio.builder.json_apply">
+				<source>Apply JSON</source>
+				<target>Appliquer le JSON</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.json_revert" resname="formstudio.builder.json_revert">
+				<source>Revert</source>
+				<target>Rétablir</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.json_applied" resname="formstudio.builder.json_applied">
+				<source>JSON applied</source>
+				<target>JSON appliqué</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.json_applied_msg" resname="formstudio.builder.json_applied_msg">
+				<source>The form schema was updated from JSON.</source>
+				<target>Le schéma du formulaire a été mis à jour à partir du JSON.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.form" resname="formstudio.submissions.form">
+				<source>Form</source>
+				<target>Formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.date_from" resname="formstudio.submissions.date_from">
+				<source>From</source>
+				<target>Du</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.date_to" resname="formstudio.submissions.date_to">
+				<source>To</source>
+				<target>Au</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.per_page" resname="formstudio.submissions.per_page">
+				<source>Per page</source>
+				<target>Par page</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.date_invalid" resname="formstudio.submissions.date_invalid">
+				<source>The "from" date must not be after the "to" date.</source>
+				<target>La date de début ne doit pas être postérieure à la date de fin.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.truncated" resname="formstudio.submissions.truncated">
+				<source>Search covers only the newest 5000 submissions; narrow the date range.</source>
+				<target>La recherche ne porte que sur les 5000 envois les plus récents ; réduisez la période.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.export_started" resname="formstudio.submissions.export_started">
+				<source>Export started</source>
+				<target>Export démarré</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.endpoint_missing" resname="formstudio.submissions.endpoint_missing">
+				<source>Submissions list endpoint is not configured.</source>
+				<target>Le point d'accès de la liste des envois n'est pas configuré.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.load_failed" resname="formstudio.submissions.load_failed">
+				<source>Failed to load submissions.</source>
+				<target>Impossible de charger les envois.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.load_error" resname="formstudio.submissions.load_error">
+				<source>Error loading submissions: %s</source>
+				<target>Erreur lors du chargement des envois : %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.delete_failed" resname="formstudio.submissions.delete_failed">
+				<source>Deletion failed</source>
+				<target>Échec de la suppression</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.delete_title" resname="formstudio.submissions.delete_title">
+				<source>Delete submission</source>
+				<target>Supprimer l'envoi</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.delete_confirm" resname="formstudio.submissions.delete_confirm">
+				<source>Permanently erase submission #%s including uploaded files (GDPR)? This cannot be undone.</source>
+				<target>Effacer définitivement l'envoi #%s, y compris les fichiers téléversés (RGPD) ? Cette action est irréversible.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.deleted_one" resname="formstudio.submissions.deleted_one">
+				<source>Submission #%s permanently erased (GDPR).</source>
+				<target>Envoi #%s effacé définitivement (RGPD).</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.delete_one_failed" resname="formstudio.submissions.delete_one_failed">
+				<source>Could not delete submission #%s.</source>
+				<target>Impossible de supprimer l'envoi #%s.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.bulk_delete_title" resname="formstudio.submissions.bulk_delete_title">
+				<source>Delete selected submissions</source>
+				<target>Supprimer les envois sélectionnés</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.bulk_delete_confirm" resname="formstudio.submissions.bulk_delete_confirm">
+				<source>Permanently erase %s submission(s) including uploaded files? This is a GDPR erasure and cannot be undone.</source>
+				<target>Effacer définitivement %s envoi(s), y compris les fichiers téléversés ? Il s'agit d'un effacement RGPD irréversible.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.bulk_deleted" resname="formstudio.submissions.bulk_deleted">
+				<source>%s submission(s) permanently erased.</source>
+				<target>%s envoi(s) effacé(s) définitivement.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.bulk_failed" resname="formstudio.submissions.bulk_failed">
+				<source>Some submissions could not be deleted</source>
+				<target>Certains envois n'ont pas pu être supprimés</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.bulk_failed_uids" resname="formstudio.submissions.bulk_failed_uids">
+				<source>UIDs: %s</source>
+				<target>UID : %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.delete_selected" resname="formstudio.submissions.delete_selected">
+				<source>Delete selected (%s)</source>
+				<target>Supprimer la sélection (%s)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.select_all" resname="formstudio.submissions.select_all">
+				<source>Select all submissions on this page</source>
+				<target>Sélectionner tous les envois de cette page</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.select_row" resname="formstudio.submissions.select_row">
+				<source>Select submission #%s</source>
+				<target>Sélectionner l'envoi #%s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.delete_row" resname="formstudio.submissions.delete_row">
+				<source>Delete submission #%s</source>
+				<target>Supprimer l'envoi #%s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.showing" resname="formstudio.submissions.showing">
+				<source>Showing %s–%s of %s</source>
+				<target>Affichage de %s–%s sur %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.pagination" resname="formstudio.submissions.pagination">
+				<source>Submissions pagination</source>
+				<target>Pagination des envois</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.page_n" resname="formstudio.submissions.page_n">
+				<source>Page %s</source>
+				<target>Page %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.title" resname="formstudio.overview.title">
+				<source>Forms overview</source>
+				<target>Aperçu des formulaires</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.search_label" resname="formstudio.overview.search_label">
+				<source>Search forms</source>
+				<target>Rechercher des formulaires</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.search_placeholder" resname="formstudio.overview.search_placeholder">
+				<source>Search title or identifier...</source>
+				<target>Rechercher un titre ou un identifiant...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.filter_label" resname="formstudio.overview.filter_label">
+				<source>Filter forms</source>
+				<target>Filtrer les formulaires</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.filter_all" resname="formstudio.overview.filter_all">
+				<source>All</source>
+				<target>Tous</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.filter_database" resname="formstudio.overview.filter_database">
+				<source>Database</source>
+				<target>Base de données</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.filter_file" resname="formstudio.overview.filter_file">
+				<source>File</source>
+				<target>Fichier</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.filter_hidden" resname="formstudio.overview.filter_hidden">
+				<source>Hidden</source>
+				<target>Masqués</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.new_form" resname="formstudio.overview.new_form">
+				<source>New form</source>
+				<target>Nouveau formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.import_json" resname="formstudio.overview.import_json">
+				<source>Import JSON</source>
+				<target>Importer du JSON</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.empty" resname="formstudio.overview.empty">
+				<source>No forms yet. Create a new form or import a JSON definition.</source>
+				<target>Aucun formulaire pour l'instant. Créez un nouveau formulaire ou importez une définition JSON.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.no_matches" resname="formstudio.overview.no_matches">
+				<source>No forms match the current search or filter.</source>
+				<target>Aucun formulaire ne correspond à la recherche ou au filtre actuel.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.col_title" resname="formstudio.overview.col_title">
+				<source>Title</source>
+				<target>Titre</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.col_source" resname="formstudio.overview.col_source">
+				<source>Source</source>
+				<target>Source</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.col_status" resname="formstudio.overview.col_status">
+				<source>Status</source>
+				<target>Statut</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.col_usage" resname="formstudio.overview.col_usage">
+				<source>Usage</source>
+				<target>Utilisation</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.col_submissions" resname="formstudio.overview.col_submissions">
+				<source>Submissions</source>
+				<target>Envois</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.col_actions" resname="formstudio.overview.col_actions">
+				<source>Actions</source>
+				<target>Actions</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.source_file" resname="formstudio.overview.source_file">
+				<source>File</source>
+				<target>Fichier</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.source_db" resname="formstudio.overview.source_db">
+				<source>DB</source>
+				<target>BD</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.status_hidden" resname="formstudio.overview.status_hidden">
+				<source>Hidden</source>
+				<target>Masqué</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.status_active" resname="formstudio.overview.status_active">
+				<source>Active</source>
+				<target>Actif</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.not_used" resname="formstudio.overview.not_used">
+				<source>Not used</source>
+				<target>Non utilisé</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.used_on" resname="formstudio.overview.used_on">
+				<source>Used on %s page(s)</source>
+				<target>Utilisé sur %s page(s)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.more_pages" resname="formstudio.overview.more_pages">
+				<source>+%s more</source>
+				<target>+%s autre(s)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.actions_for" resname="formstudio.overview.actions_for">
+				<source>Actions for %s</source>
+				<target>Actions pour %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.edit" resname="formstudio.overview.edit">
+				<source>Edit</source>
+				<target>Modifier</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.edit_aria" resname="formstudio.overview.edit_aria">
+				<source>Edit form %s</source>
+				<target>Modifier le formulaire %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.duplicate" resname="formstudio.overview.duplicate">
+				<source>Duplicate</source>
+				<target>Dupliquer</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.duplicate_aria" resname="formstudio.overview.duplicate_aria">
+				<source>Duplicate form %s</source>
+				<target>Dupliquer le formulaire %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.export" resname="formstudio.overview.export">
+				<source>Export JSON</source>
+				<target>Exporter en JSON</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.export_aria" resname="formstudio.overview.export_aria">
+				<source>Export form %s as JSON</source>
+				<target>Exporter le formulaire %s en JSON</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.delete_aria" resname="formstudio.overview.delete_aria">
+				<source>Delete form %s</source>
+				<target>Supprimer le formulaire %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.delete_title" resname="formstudio.overview.delete_title">
+				<source>Delete form</source>
+				<target>Supprimer le formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.delete_confirm" resname="formstudio.overview.delete_confirm">
+				<source>Delete the form "%s"?</source>
+				<target>Supprimer le formulaire « %s » ?</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.delete_used_warning" resname="formstudio.overview.delete_used_warning">
+				<source>This form is used on %s page(s). Those content elements will stop rendering.</source>
+				<target>Ce formulaire est utilisé sur %s page(s). Ces éléments de contenu ne s'afficheront plus.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.deleted" resname="formstudio.overview.deleted">
+				<source>Form "%s" deleted.</source>
+				<target>Formulaire « %s » supprimé.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.delete_failed" resname="formstudio.overview.delete_failed">
+				<source>Deleting the form failed</source>
+				<target>Échec de la suppression du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.cloned" resname="formstudio.overview.cloned">
+				<source>Form duplicated as "%s".</source>
+				<target>Formulaire dupliqué sous « %s ».</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.clone_failed" resname="formstudio.overview.clone_failed">
+				<source>Duplicating the form failed</source>
+				<target>Échec de la duplication du formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.import_failed" resname="formstudio.overview.import_failed">
+				<source>Import failed</source>
+				<target>Échec de l'importation</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.import_too_large" resname="formstudio.overview.import_too_large">
+				<source>The file is larger than 1 MiB.</source>
+				<target>Le fichier dépasse 1 Mio.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.import_syntax" resname="formstudio.overview.import_syntax">
+				<source>The file is not valid JSON: %s</source>
+				<target>Le fichier n'est pas un JSON valide : %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.import_shape" resname="formstudio.overview.import_shape">
+				<source>The file is not a FormStudio form definition (missing "schema" array).</source>
+				<target>Le fichier n'est pas une définition de formulaire FormKit (tableau « schema » manquant).</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.imported" resname="formstudio.overview.imported">
+				<source>Form "%s" imported.</source>
+				<target>Formulaire « %s » importé.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.duplicate_fields" resname="formstudio.overview.duplicate_fields">
+				<source>Duplicate field names: %s</source>
+				<target>Noms de champ en double : %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.toolbar" resname="formstudio.rte.toolbar">
+				<source>Text formatting</source>
+				<target>Mise en forme du texte</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.bold" resname="formstudio.rte.bold">
+				<source>Bold</source>
+				<target>Gras</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.italic" resname="formstudio.rte.italic">
+				<source>Italic</source>
+				<target>Italique</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.link" resname="formstudio.rte.link">
+				<source>Link</source>
+				<target>Lien</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.unlink" resname="formstudio.rte.unlink">
+				<source>Unlink</source>
+				<target>Supprimer le lien</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.ul" resname="formstudio.rte.ul">
+				<source>Bulleted list</source>
+				<target>Liste à puces</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.ul_short" resname="formstudio.rte.ul_short">
+				<source>List</source>
+				<target>Liste</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.ol" resname="formstudio.rte.ol">
+				<source>Numbered list</source>
+				<target>Liste numérotée</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.ol_short" resname="formstudio.rte.ol_short">
+				<source>1.2.3.</source>
+				<target>1.2.3.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.paragraph" resname="formstudio.rte.paragraph">
+				<source>Paragraph</source>
+				<target>Paragraphe</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.clear" resname="formstudio.rte.clear">
+				<source>Clear formatting</source>
+				<target>Effacer la mise en forme</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.source" resname="formstudio.rte.source">
+				<source>HTML source</source>
+				<target>Source HTML</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.link_group" resname="formstudio.rte.link_group">
+				<source>Insert link</source>
+				<target>Insérer un lien</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.link_url" resname="formstudio.rte.link_url">
+				<source>Link URL</source>
+				<target>URL du lien</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.link_apply" resname="formstudio.rte.link_apply">
+				<source>Apply</source>
+				<target>Appliquer</target>
+			</trans-unit>
+			<trans-unit id="formstudio.rte.link_invalid" resname="formstudio.rte.link_invalid">
+				<source>Enter a valid http(s):// or relative (/path) URL.</source>
+				<target>Saisissez une URL http(s):// valide ou relative (/chemin).</target>
+			</trans-unit>
+			<trans-unit id="formstudio.styling.custom_class" resname="formstudio.styling.custom_class">
+				<source>Custom Form CSS Class (optional)</source>
+				<target>Classe CSS personnalisée du formulaire (optionnel)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.styling.custom_class_none" resname="formstudio.styling.custom_class_none">
+				<source>-- None --</source>
+				<target>-- Aucune --</target>
+			</trans-unit>
+			<trans-unit id="formstudio.styling.custom_class_unlisted" resname="formstudio.styling.custom_class_unlisted">
+				<source>not in allowed list</source>
+				<target>absente de la liste autorisée</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.preset" resname="formstudio.validation.preset">
+				<source>Preset</source>
+				<target>Préréglage</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.preset_custom" resname="formstudio.validation.preset_custom">
+				<source>Custom pattern...</source>
+				<target>Motif personnalisé...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.preset_site" resname="formstudio.validation.preset_site">
+				<source>Site presets</source>
+				<target>Préréglages du site</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.mime_preset_apply" resname="formstudio.validation.mime_preset_apply">
+				<source>Apply a preset...</source>
+				<target>Appliquer un préréglage...</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.mime_not_allowed_site" resname="formstudio.validation.mime_not_allowed_site">
+				<source>not allowed on this site</source>
+				<target>non autorisé sur ce site</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.mime_site_warning" resname="formstudio.validation.mime_site_warning">
+				<source>This file field lists types this site does not allow: %s. They are not offered in the file picker and uploads of these types are rejected.</source>
+				<target>Ce champ fichier mentionne des types que ce site n'autorise pas : %s. Ils ne sont pas proposés dans le sélecteur de fichiers et les envois de ces types sont refusés.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.validation.mime_site_badge" resname="formstudio.validation.mime_site_badge">
+				<source>File types not allowed</source>
+				<target>Types de fichier non autorisés</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.details" resname="formstudio.drawer.details">
+				<source>Details</source>
+				<target>Détails</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.submission_title" resname="formstudio.drawer.submission_title">
+				<source>Submission #%s</source>
+				<target>Soumission #%s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.submission_uid" resname="formstudio.drawer.submission_uid">
+				<source>Submission</source>
+				<target>Soumission</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.form" resname="formstudio.drawer.form">
+				<source>Form</source>
+				<target>Formulaire</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.submitted" resname="formstudio.drawer.submitted">
+				<source>Submitted</source>
+				<target>Envoyé</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.storage_page" resname="formstudio.drawer.storage_page">
+				<source>Storage page</source>
+				<target>Page de stockage</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.retention" resname="formstudio.drawer.retention">
+				<source>GDPR retention</source>
+				<target>Conservation RGPD</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.no_ttl" resname="formstudio.drawer.no_ttl">
+				<source>No TTL</source>
+				<target>Aucun délai</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.security" resname="formstudio.drawer.security">
+				<source>Security</source>
+				<target>Sécurité</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.submitted_data" resname="formstudio.drawer.submitted_data">
+				<source>Submitted data</source>
+				<target>Données envoyées</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.no_data" resname="formstudio.drawer.no_data">
+				<source>This submission has no stored values.</source>
+				<target>Cette soumission ne contient aucune valeur enregistrée.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.file_private" resname="formstudio.drawer.file_private">
+				<source>private upload, no public download link</source>
+				<target>envoi privé, aucun lien de téléchargement public</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.file_no_permission" resname="formstudio.drawer.file_no_permission">
+				<source>file download requires permission</source>
+				<target>le téléchargement de fichier nécessite une autorisation</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.file_unavailable" resname="formstudio.drawer.file_unavailable">
+				<source>file not available for download</source>
+				<target>fichier non disponible au téléchargement</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.export_json" resname="formstudio.drawer.export_json">
+				<source>Export JSON</source>
+				<target>Exporter en JSON</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.export_csv" resname="formstudio.drawer.export_csv">
+				<source>Export CSV</source>
+				<target>Exporter en CSV</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.export_zip" resname="formstudio.drawer.export_zip">
+				<source>Export ZIP</source>
+				<target>Exporter en ZIP</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.identifier" resname="formstudio.drawer.identifier">
+				<source>Identifier</source>
+				<target>Identifiant</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.usage" resname="formstudio.drawer.usage">
+				<source>Used on pages</source>
+				<target>Utilisé sur les pages</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.open_page_module" resname="formstudio.drawer.open_page_module">
+				<source>Open in Page module</source>
+				<target>Ouvrir dans le module Page</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.submissions_total" resname="formstudio.drawer.submissions_total">
+				<source>submission(s) stored</source>
+				<target>soumission(s) enregistrée(s)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.no_submissions" resname="formstudio.drawer.no_submissions">
+				<source>No submissions yet.</source>
+				<target>Aucune soumission pour le moment.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.drawer.show_submissions" resname="formstudio.drawer.show_submissions">
+				<source>Show all submissions</source>
+				<target>Afficher toutes les soumissions</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.details" resname="formstudio.overview.details">
+				<source>Details</source>
+				<target>Détails</target>
+			</trans-unit>
+			<trans-unit id="formstudio.overview.details_aria" resname="formstudio.overview.details_aria">
+				<source>Show details of form %s</source>
+				<target>Afficher les détails du formulaire %s</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.details" resname="formstudio.submissions.details">
+				<source>Details</source>
+				<target>Détails</target>
+			</trans-unit>
+			<trans-unit id="formstudio.submissions.title_data" resname="formstudio.submissions.title_data">
+				<source>Submitted Data</source>
+				<target>Données envoyées</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.permission_denied" resname="formstudio.error.permission_denied">
+				<source>You do not have permission to perform this action.</source>
+				<target>Vous n'avez pas l'autorisation d'effectuer cette action.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.width" resname="formstudio.builder.width">
+				<source>Width</source>
+				<target>Largeur</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.mode_simple" resname="formstudio.builder.mode_simple">
+				<source>Simple mode</source>
+				<target>Mode simple</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.mode_expert" resname="formstudio.builder.mode_expert">
+				<source>Expert mode</source>
+				<target>Mode expert</target>
+			</trans-unit>
+			<trans-unit id="formstudio.finishers.webhook_readonly" resname="formstudio.finishers.webhook_readonly">
+				<source>Webhook finishers can only be changed by users with webhook permission.</source>
+				<target>Les traitements webhook ne peuvent être modifiés que par les utilisateurs disposant de la permission webhook.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.text" resname="formstudio.field_type.text">
+				<source>Text field</source>
+				<target>Champ texte</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.email" resname="formstudio.field_type.email">
+				<source>Email</source>
+				<target>E-mail</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.textarea" resname="formstudio.field_type.textarea">
+				<source>Text area</source>
+				<target>Zone de texte</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.select" resname="formstudio.field_type.select">
+				<source>Dropdown</source>
+				<target>Liste déroulante</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.checkbox" resname="formstudio.field_type.checkbox">
+				<source>Checkbox</source>
+				<target>Case à cocher</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.radio" resname="formstudio.field_type.radio">
+				<source>Radio buttons</source>
+				<target>Boutons radio</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.date" resname="formstudio.field_type.date">
+				<source>Date</source>
+				<target>Date</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.number" resname="formstudio.field_type.number">
+				<source>Number</source>
+				<target>Nombre</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.tel" resname="formstudio.field_type.tel">
+				<source>Phone number</source>
+				<target>Numéro de téléphone</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.file" resname="formstudio.field_type.file">
+				<source>File upload</source>
+				<target>Téléversement de fichier</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.hidden" resname="formstudio.field_type.hidden">
+				<source>Hidden field</source>
+				<target>Champ masqué</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.group" resname="formstudio.field_type.group">
+				<source>Field group</source>
+				<target>Groupe de champs</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.multi_step" resname="formstudio.field_type.multi_step">
+				<source>Multi-step container</source>
+				<target>Conteneur multi-étapes</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.step" resname="formstudio.field_type.step">
+				<source>Wizard step</source>
+				<target>Étape</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.html" resname="formstudio.field_type.html">
+				<source>Notice / HTML block</source>
+				<target>Bloc d'information / HTML</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.content_element" resname="formstudio.field_type.content_element">
+				<source>Content element</source>
+				<target>Élément de contenu</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.altcha" resname="formstudio.field_type.altcha">
+				<source>Spam protection (ALTCHA)</source>
+				<target>Protection anti-spam (ALTCHA)</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.submit" resname="formstudio.field_type.submit">
+				<source>Submit button</source>
+				<target>Bouton d'envoi</target>
+			</trans-unit>
+			<trans-unit id="formstudio.field_type.reset" resname="formstudio.field_type.reset">
+				<source>Reset button</source>
+				<target>Bouton de réinitialisation</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.create_translation" resname="formstudio.builder.create_translation">
+				<source>Create translation</source>
+				<target>Créer une traduction</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.copy_from_default" resname="formstudio.builder.copy_from_default">
+				<source>Copy texts from default</source>
+				<target>Copier les textes par défaut</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.untranslated" resname="formstudio.builder.untranslated">
+				<source>Untranslated</source>
+				<target>Non traduit</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.structure_locked" resname="formstudio.builder.structure_locked">
+				<source>Translation mode — form structure is locked to the default language.</source>
+				<target>Mode traduction — la structure du formulaire est verrouillée sur la langue par défaut.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translation_missing" resname="formstudio.builder.translation_missing">
+				<source>No translation record exists for this language yet.</source>
+				<target>Aucun enregistrement de traduction n'existe encore pour cette langue.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translation_save_parent_first" resname="formstudio.builder.translation_save_parent_first">
+				<source>Please save the default-language form before creating a translation.</source>
+				<target>Veuillez enregistrer le formulaire dans la langue par défaut avant de créer une traduction.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translation_created" resname="formstudio.builder.translation_created">
+				<source>Translation created.</source>
+				<target>Traduction créée.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.translation_saved" resname="formstudio.builder.translation_saved">
+				<source>Translation saved.</source>
+				<target>Traduction enregistrée.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.builder.file_translation_hint" resname="formstudio.builder.file_translation_hint">
+				<source>File-based forms are read-only and translated in their .formstudio.json or XLIFF file.</source>
+				<target>Les formulaires basés sur fichier sont en lecture seule et traduits dans leur fichier .formstudio.json ou XLIFF.</target>
+			</trans-unit>
+			<trans-unit id="formstudio.error.language_denied" resname="formstudio.error.language_denied">
+				<source>You do not have permission to edit this language.</source>
+				<target>Vous n'avez pas l'autorisation de modifier cette langue.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

@@ -1,0 +1,75 @@
+{
+    "name": "rzt/formstudio-core-14",
+    "description": "TYPO3 v14 development instance for rzt/formstudio",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "typo3/cms-install": "^14.0",
+        "typo3/minimal": "^14.0",
+        "rzt/formstudio": "@dev"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "typo3/testing-framework": "^9.4"
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "audit": {
+            "block-insecure": false
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "web-dir": "public"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Rzt\\Formstudio\\Tests\\": "../Tests/"
+        }
+    },
+    "repositories": {
+        "formstudio": {
+            "type": "path",
+            "url": "../",
+            "options": {
+                "symlink": true
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "instance:fresh": [
+            "@php ../Build/Scripts/instanceDatabase.php fresh"
+        ],
+        "sqlite:apply": [
+            "@php ../Build/Scripts/sqliteSnapshot.php restore ../sqlite-databases/core-14.sqlite var/sqlite/core-14.sqlite",
+            "@php ../Build/Scripts/instanceDatabase.php seeded",
+            "@php vendor/bin/typo3 cache:flush",
+            "@php vendor/bin/typo3 cache:warmup"
+        ],
+        "sqlite:backup": [
+            "@php vendor/bin/typo3 cache:flush",
+            "@php ../Build/Scripts/sqliteSnapshot.php backup var/sqlite/core-14.sqlite ../sqlite-databases/core-14.sqlite",
+            "@php vendor/bin/typo3 cache:warmup"
+        ],
+        "system:refresh": [
+            "@php vendor/bin/typo3 cache:flush",
+            "@php vendor/bin/typo3 cache:warmup",
+            "@php vendor/bin/typo3 language:update",
+            "@php vendor/bin/typo3 extension:setup"
+        ]
+    },
+    "scripts-descriptions": {
+        "instance:fresh": "Drop this instance's database and stop the automatic seeding, so it can be rebuilt from nothing.",
+        "sqlite:apply": "Restore this instance from \"../sqlite-databases/core-14.sqlite\", discarding its current database.",
+        "sqlite:backup": "Copy this instance's database to \"../sqlite-databases/core-14.sqlite\" so it can be committed.",
+        "system:refresh": "Refresh the system after changes: flush and warm up caches (DI), update languages, run extension setup."
+    }
+}

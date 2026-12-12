@@ -1,0 +1,567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formkit.rzt.dev/schema/2020-12/formstudio-form.schema.json",
+  "title": "TYPO3 FormStudio Form Definition",
+  "description": "JSON Schema Draft 2020-12 contract for EXT:formstudio form definitions, finishers, styling, translations, and content-element overrides.",
+  "type": "object",
+  "required": ["title", "schema"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "Optional JSON Schema reference for IDE autocompletion and validation."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable title of the form."
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Unique slug identifier used for GitOps file-based references and content elements."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional internal description for integrators and editors."
+    },
+    "schema": {
+      "type": "array",
+      "description": "Ordered list of FormKit schema nodes.",
+      "items": {
+        "$ref": "#/$defs/schemaNode"
+      }
+    },
+    "finishers": {
+      "type": "array",
+      "description": "Ordered pipeline of post-submission finishers.",
+      "items": {
+        "$ref": "#/$defs/finisher"
+      }
+    },
+    "styling": {
+      "$ref": "#/$defs/styling"
+    },
+    "translations": {
+      "$ref": "#/$defs/translations"
+    },
+    "overrides": {
+      "$ref": "#/$defs/overrides"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "schemaNode": {
+      "type": "object",
+      "required": ["$formkit"],
+      "propertyNames": {
+        "not": {
+          "anyOf": [
+            {
+              "enum": [
+                "$el",
+                "$cmp",
+                "sectionsSchema",
+                "sectionsschema",
+                "sections-schema",
+                "section-schema",
+                "slots",
+                "plugins",
+                "v-html",
+                "innerHTML",
+                "outerHTML",
+                "__proto__",
+                "constructor",
+                "prototype"
+              ]
+            },
+            {
+              "pattern": "^[Oo][Nn](?![Vv][Aa][Ll][Uu][Ee]|-[Vv][Aa][Ll][Uu][Ee]).+$"
+            }
+          ]
+        }
+      },
+      "properties": {
+        "$formkit": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "text",
+            "email",
+            "tel",
+            "number",
+            "textarea",
+            "select",
+            "checkbox",
+            "radio",
+            "date",
+            "file",
+            "hidden",
+            "altcha",
+            "group",
+            "repeater",
+            "multi-step",
+            "step",
+            "html",
+            "contentElement",
+            "submit",
+            "reset",
+            "formkit_summary"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "labelHtml": {
+          "type": "string"
+        },
+        "innerHtml": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "value": {
+          "type": ["string", "number", "boolean", "array", "null"]
+        },
+        "validation": {
+          "type": ["string", "array"]
+        },
+        "validationVisibility": {
+          "type": "string",
+          "enum": ["blur", "live", "dirty", "submit"]
+        },
+        "validationMessages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "options": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "required": ["label", "value"],
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": ["string", "number", "boolean"]
+                      },
+                      "attrs": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "if": {
+          "type": "string"
+        },
+        "then": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/schemaNode"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/schemaNode"
+              }
+            }
+          ]
+        },
+        "else": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/schemaNode"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/schemaNode"
+              }
+            }
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schemaNode"
+          }
+        },
+        "attrs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "number", "boolean"]
+          }
+        },
+        "outerClass": {
+          "type": "string"
+        },
+        "nextLabel": {
+          "type": "string"
+        },
+        "prevLabel": {
+          "type": "string"
+        },
+        "accept": {
+          "type": "string"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contentElementUid": {
+          "type": ["integer", "string"]
+        },
+        "summaryFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onValue": {
+          "type": "string"
+        },
+        "on-value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "finisher": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "examples": ["database", "email", "redirect", "download", "webhook"]
+        },
+        "condition": {
+          "type": "string"
+        },
+        "storagePid": {
+          "type": ["integer", "string"]
+        },
+        "retentionDays": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "encryptPayload": {
+          "type": "boolean"
+        },
+        "disableIpLog": {
+          "type": "boolean"
+        },
+        "recipientAddress": {
+          "type": "string"
+        },
+        "senderAddress": {
+          "type": "string"
+        },
+        "senderName": {
+          "type": "string"
+        },
+        "replyToAddress": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "attachUploads": {
+          "type": "boolean"
+        },
+        "target": {
+          "type": "string"
+        },
+        "fileUrl": {
+          "type": "string"
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "buttonLabel": {
+          "type": "string"
+        },
+        "messageHtml": {
+          "type": "string"
+        },
+        "autoDownload": {
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "maxRetries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "customHeaders": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "styling": {
+      "type": "object",
+      "properties": {
+        "floatingLabels": {
+          "type": "boolean",
+          "default": false
+        },
+        "labelLayout": {
+          "type": "string",
+          "enum": ["stacked", "horizontal"],
+          "default": "stacked"
+        },
+        "density": {
+          "type": "string",
+          "enum": ["compact", "comfortable", "spacious"],
+          "default": "comfortable"
+        },
+        "radius": {
+          "type": "string",
+          "enum": ["sharp", "rounded", "pill"],
+          "default": "rounded"
+        },
+        "surface": {
+          "type": "string",
+          "enum": ["clean", "card", "tinted"],
+          "default": "card"
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#2563eb"
+        },
+        "submitAlign": {
+          "type": "string",
+          "enum": ["left", "full", "right"],
+          "default": "left"
+        },
+        "submitLabel": {
+          "type": "string"
+        },
+        "customFormClass": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\s-]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "translations": {
+      "type": "object",
+      "properties": {
+        "_translationFile": {
+          "type": "string",
+          "pattern": "^(?:LLL:)?EXT:[^\\x00-\\x1f\\x7f]*$"
+        }
+      },
+      "patternProperties": {
+        "^[a-zA-Z]{2,3}(?:[_-][a-zA-Z0-9]{2,8})*$": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "submitLabel": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/fieldTranslation"
+              }
+            },
+            "finishers": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/finisherTranslation"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "fieldTranslation": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "nextLabel": {
+          "type": "string"
+        },
+        "prevLabel": {
+          "type": "string"
+        },
+        "labelHtml": {
+          "type": "string"
+        },
+        "innerHtml": {
+          "type": "string"
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "finisherTranslation": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "buttonLabel": {
+          "type": "string"
+        },
+        "messageHtml": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "overrides": {
+      "type": "object",
+      "properties": {
+        "formIdentifier": {
+          "type": "string"
+        },
+        "thankYouHtml": {
+          "type": "string"
+        },
+        "floatingLabels": {
+          "type": "boolean"
+        },
+        "translationFile": {
+          "type": "string"
+        },
+        "submitLabel": {
+          "type": "string"
+        },
+        "email": {
+          "type": "object",
+          "properties": {
+            "recipientAddress": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "senderAddress": {
+              "type": "string"
+            },
+            "replyToAddress": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "database": {
+          "type": "object",
+          "properties": {
+            "storagePid": {
+              "type": ["integer", "string"]
+            },
+            "retentionDays": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "redirect": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "download": {
+          "type": "object",
+          "properties": {
+            "fileUrl": {
+              "type": "string"
+            },
+            "buttonLabel": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "messageHtml": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

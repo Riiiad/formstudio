@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:formstudio/Resources/Private/Language/locallang_frontend.xlf" date="2026-10-28T00:00:00Z" product-name="formstudio">
+		<header/>
+		<body>
+			<trans-unit id="validation.required" resname="validation.required">
+				<source>%s is required.</source>
+				<target>%s ist ein Pflichtfeld.</target>
+			</trans-unit>
+			<trans-unit id="validation.email" resname="validation.email">
+				<source>Please enter a valid email address for %s.</source>
+				<target>Bitte geben Sie eine gültige E-Mail-Adresse für %s ein.</target>
+			</trans-unit>
+			<trans-unit id="validation.accepted" resname="validation.accepted">
+				<source>Please accept %s.</source>
+				<target>Bitte akzeptieren Sie %s.</target>
+			</trans-unit>
+			<trans-unit id="validation.in" resname="validation.in">
+				<source>%s contains an invalid selection.</source>
+				<target>%s enthält eine ungültige Auswahl.</target>
+			</trans-unit>
+			<trans-unit id="validation.confirm" resname="validation.confirm">
+				<source>%s does not match %s.</source>
+				<target>%s stimmt nicht mit %s überein.</target>
+			</trans-unit>
+			<trans-unit id="validation.date_invalid" resname="validation.date_invalid">
+				<source>%s must be a valid date.</source>
+				<target>%s muss ein gültiges Datum sein.</target>
+			</trans-unit>
+			<trans-unit id="validation.date_before" resname="validation.date_before">
+				<source>%s must be before %s.</source>
+				<target>%s muss vor dem %s liegen.</target>
+			</trans-unit>
+			<trans-unit id="validation.date_after" resname="validation.date_after">
+				<source>%s must be after %s.</source>
+				<target>%s muss nach dem %s liegen.</target>
+			</trans-unit>
+			<trans-unit id="validation.date_between" resname="validation.date_between">
+				<source>%s must be between %s and %s.</source>
+				<target>%s muss zwischen %s und %s liegen.</target>
+			</trans-unit>
+			<trans-unit id="validation.altcha_missing" resname="validation.altcha_missing">
+				<source>Please complete the security verification for %s.</source>
+				<target>Bitte schließen Sie die Sicherheitsprüfung für %s ab.</target>
+			</trans-unit>
+			<trans-unit id="validation.altcha_invalid" resname="validation.altcha_invalid">
+				<source>Security verification for %s failed or has expired. Please try again.</source>
+				<target>Die Sicherheitsprüfung für %s ist fehlgeschlagen oder abgelaufen. Bitte versuchen Sie es erneut.</target>
+			</trans-unit>
+			<trans-unit id="validation.length_min" resname="validation.length_min">
+				<source>%s must be at least %d characters long.</source>
+				<target>%s muss mindestens %d Zeichen lang sein.</target>
+			</trans-unit>
+			<trans-unit id="validation.length_max" resname="validation.length_max">
+				<source>%s cannot exceed %d characters.</source>
+				<target>%s darf maximal %d Zeichen lang sein.</target>
+			</trans-unit>
+			<trans-unit id="validation.min" resname="validation.min">
+				<source>%s must be at least %s.</source>
+				<target>%s muss mindestens %s betragen.</target>
+			</trans-unit>
+			<trans-unit id="validation.max" resname="validation.max">
+				<source>%s must be at most %s.</source>
+				<target>%s darf höchstens %s betragen.</target>
+			</trans-unit>
+			<trans-unit id="validation.between" resname="validation.between">
+				<source>%s must be between %s and %s.</source>
+				<target>%s muss zwischen %s und %s liegen.</target>
+			</trans-unit>
+			<trans-unit id="validation.number" resname="validation.number">
+				<source>%s must be a valid number.</source>
+				<target>%s muss eine gültige Zahl sein.</target>
+			</trans-unit>
+			<trans-unit id="validation.url" resname="validation.url">
+				<source>%s must be a valid URL.</source>
+				<target>%s muss eine gültige URL sein.</target>
+			</trans-unit>
+			<trans-unit id="validation.alpha" resname="validation.alpha">
+				<source>%s may only contain alphabetical characters.</source>
+				<target>%s darf nur Buchstaben enthalten.</target>
+			</trans-unit>
+			<trans-unit id="validation.alphanumeric" resname="validation.alphanumeric">
+				<source>%s may only contain letters and numbers.</source>
+				<target>%s darf nur Buchstaben und Zahlen enthalten.</target>
+			</trans-unit>
+			<trans-unit id="validation.matches" resname="validation.matches">
+				<source>%s is not in the required format.</source>
+				<target>%s entspricht nicht dem erforderlichen Format.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_invalid" resname="validation.file_invalid">
+				<source>File uploaded for %s is invalid.</source>
+				<target>Die für %s hochgeladene Datei ist ungültig.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_mime" resname="validation.file_mime">
+				<source>File uploaded for %s has an invalid MIME type. Allowed: %s.</source>
+				<target>Die für %s hochgeladene Datei hat einen ungültigen MIME-Typ. Erlaubt: %s.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_mime_detected" resname="validation.file_mime_detected">
+				<source>File uploaded for %s has an invalid MIME type (%s). Allowed: %s.</source>
+				<target>Die für %s hochgeladene Datei hat einen ungültigen MIME-Typ (%s). Erlaubt: %s.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_size" resname="validation.file_size">
+				<source>File uploaded for %s exceeds the maximum allowed size of %s.</source>
+				<target>Die für %s hochgeladene Datei überschreitet die maximal zulässige Größe von %s.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_size_bytes" resname="validation.file_size_bytes">
+				<source>File uploaded for %s exceeds the maximum allowed size of %d bytes.</source>
+				<target>Die für %s hochgeladene Datei überschreitet die maximal zulässige Größe von %d Bytes.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_too_many" resname="validation.file_too_many">
+				<source>Too many files uploaded for %s (maximum %d allowed).</source>
+				<target>Zu viele Dateien für %s hochgeladen (maximal %d erlaubt).</target>
+			</trans-unit>
+			<trans-unit id="validation.file_extension" resname="validation.file_extension">
+				<source>File uploaded for %s has a disallowed file extension.</source>
+				<target>Die für %s hochgeladene Datei hat eine unzulässige Dateiendung.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_upload_error" resname="validation.file_upload_error">
+				<source>File upload failed for %s (upload error code %d).</source>
+				<target>Datei-Upload für %s fehlgeschlagen (Upload-Fehlercode %d).</target>
+			</trans-unit>
+			<trans-unit id="validation.file_stage_error" resname="validation.file_stage_error">
+				<source>Unable to stage uploaded file for %s.</source>
+				<target>Die hochgeladene Datei für %s konnte nicht zwischengespeichert werden.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_stream_error" resname="validation.file_stream_error">
+				<source>Unable to process uploaded file stream for %s.</source>
+				<target>Der Dateistream für %s konnte nicht verarbeitet werden.</target>
+			</trans-unit>
+			<trans-unit id="validation.file_mime_none_allowed" resname="validation.file_mime_none_allowed">
+				<source>Files cannot be uploaded for %s because no file type is allowed for this field. Please contact the site owner.</source>
+				<target>Für %s können keine Dateien hochgeladen werden, da für dieses Feld kein Dateityp erlaubt ist. Bitte wenden Sie sich an die Betreiber der Website.</target>
+			</trans-unit>
+			<trans-unit id="error.csrf_invalid" resname="error.csrf_invalid">
+				<source>Invalid or expired security token. Please reload the page and try again.</source>
+				<target>Ungültiges oder abgelaufenes Sicherheitstoken. Bitte laden Sie die Seite neu und versuchen Sie es erneut.</target>
+			</trans-unit>
+			<trans-unit id="error.rate_limit" resname="error.rate_limit">
+				<source>Too many submission attempts. Please wait a moment before retrying.</source>
+				<target>Zu viele Übermittlungsversuche. Bitte warten Sie einen Moment, bevor Sie es erneut versuchen.</target>
+			</trans-unit>
+			<trans-unit id="error.rate_limit_challenge" resname="error.rate_limit_challenge">
+				<source>Too many challenge requests. Please wait a moment before retrying.</source>
+				<target>Zu viele Sicherheitsabfragen. Bitte warten Sie einen Moment, bevor Sie es erneut versuchen.</target>
+			</trans-unit>
+			<trans-unit id="error.rate_limit_schema" resname="error.rate_limit_schema">
+				<source>Too many schema requests. Please wait a moment before retrying.</source>
+				<target>Zu viele Schema-Anfragen. Bitte warten Sie einen Moment, bevor Sie es erneut versuchen.</target>
+			</trans-unit>
+			<trans-unit id="error.rate_limit_token" resname="error.rate_limit_token">
+				<source>Too many token requests. Please wait a moment before retrying.</source>
+				<target>Zu viele Token-Anfragen. Bitte warten Sie einen Moment, bevor Sie es erneut versuchen.</target>
+			</trans-unit>
+			<trans-unit id="error.missing_form_uid" resname="error.missing_form_uid">
+				<source>Missing formUid parameter.</source>
+				<target>Fehlender Parameter formUid.</target>
+			</trans-unit>
+			<trans-unit id="error.form_not_found" resname="error.form_not_found">
+				<source>Requested form configuration does not exist.</source>
+				<target>Die angeforderte Formularkonfiguration existiert nicht.</target>
+			</trans-unit>
+			<trans-unit id="error.unexpected" resname="error.unexpected">
+				<source>An unexpected error occurred while processing your submission. Please try again later.</source>
+				<target>Bei der Verarbeitung Ihrer Einsendung ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es später erneut.</target>
+			</trans-unit>
+			<trans-unit id="error.submission_failed" resname="error.submission_failed">
+				<source>Submission could not be processed.</source>
+				<target>Die Einsendung konnte nicht verarbeitet werden.</target>
+			</trans-unit>
+			<trans-unit id="error.network" resname="error.network">
+				<source>A network error occurred while submitting the form.</source>
+				<target>Beim Absenden des Formulars ist ein Netzwerkfehler aufgetreten.</target>
+			</trans-unit>
+			<trans-unit id="error.nojs_disabled" resname="error.nojs_disabled">
+				<source>JavaScript is required to submit this form.</source>
+				<target>Für das Absenden dieses Formulars ist JavaScript erforderlich.</target>
+			</trans-unit>
+			<trans-unit id="error.spam_detected" resname="error.spam_detected">
+				<source>Your submission could not be accepted. Please try again.</source>
+				<target>Ihre Einsendung konnte nicht angenommen werden. Bitte versuchen Sie es erneut.</target>
+			</trans-unit>
+			<trans-unit id="ui.next" resname="ui.next">
+				<source>Next</source>
+				<target>Weiter</target>
+			</trans-unit>
+			<trans-unit id="ui.previous" resname="ui.previous">
+				<source>Back</source>
+				<target>Zurück</target>
+			</trans-unit>
+			<trans-unit id="ui.review_step" resname="ui.review_step">
+				<source>Review &amp; Confirm</source>
+				<target>Prüfen &amp; Bestätigen</target>
+			</trans-unit>
+			<trans-unit id="ui.summary_heading" resname="ui.summary_heading">
+				<source>Please review your information</source>
+				<target>Bitte überprüfen Sie Ihre Angaben</target>
+			</trans-unit>
+			<trans-unit id="ui.summary_empty" resname="ui.summary_empty">
+				<source>No values entered yet.</source>
+				<target>Noch keine Werte eingegeben.</target>
+			</trans-unit>
+			<trans-unit id="ui.yes" resname="ui.yes">
+				<source>Yes</source>
+				<target>Ja</target>
+			</trans-unit>
+			<trans-unit id="ui.no" resname="ui.no">
+				<source>No</source>
+				<target>Nein</target>
+			</trans-unit>
+			<trans-unit id="ui.success_default" resname="ui.success_default">
+				<source>Thank you! Your submission has been received.</source>
+				<target>Vielen Dank! Ihre Einsendung wurde übermittelt.</target>
+			</trans-unit>
+			<trans-unit id="ui.success_download" resname="ui.success_download">
+				<source>Thank you! Your download is ready.</source>
+				<target>Vielen Dank! Ihr Download ist bereit.</target>
+			</trans-unit>
+			<trans-unit id="ui.noscript" resname="ui.noscript">
+				<source>Please enable JavaScript to render and submit this form.</source>
+				<target>Bitte aktivieren Sie JavaScript, um dieses Formular anzuzeigen und abzusenden.</target>
+			</trans-unit>
+			<trans-unit id="ui.download_default" resname="ui.download_default">
+				<source>Download</source>
+				<target>Herunterladen</target>
+			</trans-unit>
+			<trans-unit id="ui.download_file" resname="ui.download_file">
+				<source>Download file</source>
+				<target>Datei herunterladen</target>
+			</trans-unit>
+			<trans-unit id="ui.download_named" resname="ui.download_named">
+				<source>Download %s</source>
+				<target>%s herunterladen</target>
+			</trans-unit>
+			<trans-unit id="ui.conditional_hint" resname="ui.conditional_hint">
+				<source>Only needed if applicable.</source>
+				<target>Nur erforderlich, falls zutreffend.</target>
+			</trans-unit>
+			<trans-unit id="ui.error_summary_heading" resname="ui.error_summary_heading">
+				<source>Please correct the following errors:</source>
+				<target>Bitte korrigieren Sie die folgenden Fehler:</target>
+			</trans-unit>
+			<trans-unit id="ui.honeypot_label" resname="ui.honeypot_label">
+				<source>Leave this field empty</source>
+				<target>Dieses Feld bitte leer lassen</target>
+			</trans-unit>
+			<trans-unit id="altcha.idle" resname="altcha.idle">
+				<source>I am not a robot</source>
+				<target>Ich bin kein Roboter</target>
+			</trans-unit>
+			<trans-unit id="altcha.verifying" resname="altcha.verifying">
+				<source>Verifying Proof-of-Work…</source>
+				<target>Proof-of-Work wird überprüft…</target>
+			</trans-unit>
+			<trans-unit id="altcha.verified" resname="altcha.verified">
+				<source>Verified</source>
+				<target>Bestätigt</target>
+			</trans-unit>
+			<trans-unit id="altcha.error_retry" resname="altcha.error_retry">
+				<source>Verification failed — click to retry</source>
+				<target>Überprüfung fehlgeschlagen — zum Wiederholen klicken</target>
+			</trans-unit>
+			<trans-unit id="altcha.error_crypto" resname="altcha.error_crypto">
+				<source>Browser Web Crypto API requires HTTPS (or localhost) to complete verification.</source>
+				<target>Die Browser-Web-Crypto-API erfordert HTTPS (oder localhost), um die Überprüfung abzuschließen.</target>
+			</trans-unit>
+			<trans-unit id="altcha.error_http" resname="altcha.error_http">
+				<source>Challenge endpoint returned HTTP %s</source>
+				<target>Challenge-Endpunkt meldete HTTP %s</target>
+			</trans-unit>
+			<trans-unit id="altcha.error_malformed" resname="altcha.error_malformed">
+				<source>Malformed ALTCHA challenge payload.</source>
+				<target>Fehlerhafte ALTCHA-Challenge-Daten.</target>
+			</trans-unit>
+			<trans-unit id="altcha.error_solve" resname="altcha.error_solve">
+				<source>Could not solve Proof-of-Work challenge.</source>
+				<target>Proof-of-Work-Challenge konnte nicht gelöst werden.</target>
+			</trans-unit>
+			<trans-unit id="altcha.error_generic" resname="altcha.error_generic">
+				<source>Verification failed. Please retry.</source>
+				<target>Überprüfung fehlgeschlagen. Bitte versuchen Sie es erneut.</target>
+			</trans-unit>
+			<trans-unit id="altcha.badge_title" resname="altcha.badge_title">
+				<source>Privacy-friendly Proof-of-Work anti-bot verification</source>
+				<target>Datenschutzfreundliche Proof-of-Work-Bot-Prüfung</target>
+			</trans-unit>
+			<trans-unit id="email.default_subject" resname="email.default_subject">
+				<source>New Form Submission: %s</source>
+				<target>Neue Formulareinsendung: %s</target>
+			</trans-unit>
+			<trans-unit id="email.introduction" resname="email.introduction">
+				<source>A new submission has been received for form "%s".</source>
+				<target>Es ist eine neue Einsendung für das Formular „%s“ eingegangen.</target>
+			</trans-unit>
+			<trans-unit id="email.column.field" resname="email.column.field">
+				<source>Field</source>
+				<target>Feld</target>
+			</trans-unit>
+			<trans-unit id="email.column.value" resname="email.column.value">
+				<source>Submitted Value</source>
+				<target>Übermittelter Wert</target>
+			</trans-unit>
+			<trans-unit id="email.value.yes" resname="email.value.yes">
+				<source>Yes</source>
+				<target>Ja</target>
+			</trans-unit>
+			<trans-unit id="email.value.no" resname="email.value.no">
+				<source>No</source>
+				<target>Nein</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

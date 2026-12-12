@@ -1,0 +1,50 @@
+# Composer / TYPO3 automated test root (see Build/Scripts/runTests.sh)
+/.Build/
+/var/
+/vendor/
+/composer.lock
+/composer.json.orig
+/.cache/
+/.phpunit.cache/
+/Build/phpunit/.phpunit.cache/
+
+# core-13/ and core-14/ dev instances (see README.md, "Development & Testing")
+# composer.json, composer.lock, config/system/{settings,additional}.php, the
+# site configurations in config/sites/ (they belong to the page trees in
+# sqlite-databases/) and the .ddev/ directory are committed; everything composer
+# or TYPO3 generates is not.
+core-13/vendor/
+core-13/public/
+core-13/var/
+core-13/.no-database-seed
+# Local overrides of additional.php
+core-13/config/system/additional/
+core-14/vendor/
+core-14/public/
+core-14/var/
+core-14/.no-database-seed
+core-14/config/system/additional/
+
+# OS
+.DS_Store
+
+# Frontend Build dependencies & test artifacts
+/Build/node_modules/
+/Build/test-results/
+/Build/playwright-report/
+/node_modules
+
+# Local browser ONNX AI models (downloaded/exported outside Git)
+/Resources/Public/AiModels/
+
+# Local documentation render output (render-guides)
+/Documentation-GENERATED-temp/
+
+# Local private/client tests & fixtures (kept on disk for local regression testing, excluded from git)
+/Tests/Functional/MtgForms/
+/Tests/e2e/mtg-quote-request.spec.ts
+/Tests/e2e/mtg-contact-form.spec.ts
+/Tests/e2e/private-label-checkliste.spec.ts
+/Tests/e2e/fixtures/forms/mtg-*.formstudio.json
+/Tests/e2e/fixtures/forms/private-label-checkliste.formstudio.json
+/Tests/e2e/fixtures/mtgHelpers.ts

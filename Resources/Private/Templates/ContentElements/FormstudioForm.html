@@ -1,0 +1,28 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:if condition="{data.header} && {data.header_layout} != 100">
+    <f:switch expression="{data.header_layout}">
+        <f:case value="1"><h1>{data.header}</h1></f:case>
+        <f:case value="3"><h3>{data.header}</h3></f:case>
+        <f:case value="4"><h4>{data.header}</h4></f:case>
+        <f:case value="5"><h5>{data.header}</h5></f:case>
+        <f:defaultCase><h2>{data.header}</h2></f:defaultCase>
+    </f:switch>
+</f:if>
+
+<f:if condition="{formstudioConfig}">
+    <f:asset.css identifier="formstudio-frontend-css" href="EXT:formstudio/Resources/Public/Css/frontend-form.css" />
+    <div
+        id="formstudio-form-{f:if(condition: data.uid, then: '{data.uid}-')}{formstudioConfig.uid}"
+        class="tx-formstudio-frontend-mount"
+        data-formstudio-config="{formstudioConfig.jsonAttributes}"
+        aria-label="{formstudioConfig.title}"
+    >
+        {formstudioConfig.noJsHtml -> f:format.raw()}
+    </div>
+</f:if>
+
+</html>

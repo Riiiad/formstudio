@@ -1,0 +1,23 @@
+name: core13-formstudio
+type: typo3
+docroot: public
+php_version: "8.3"
+webserver_type: nginx-fpm
+xdebug_enabled: false
+additional_hostnames: []
+additional_fqdns: []
+# The instance runs on SQLite, seeded from "sqlite-databases/core-13.sqlite" by
+# "config/system/additional.php". No database container is started at all - the
+# "database" block below only satisfies DDEV's schema.
+database:
+    type: mariadb
+    version: "10.11"
+omit_containers: [db]
+use_dns_when_possible: true
+timezone: UTC
+composer_version: "2"
+web_environment: []
+corepack_enable: false
+hooks:
+    post-start:
+        - composer: install

@@ -1,0 +1,8 @@
+# Defaults for classic sys_template installations (Site Sets provide these via settings.definitions.yaml).
+formstudio.templates {
+    templateRootPath =
+    layoutRootPath =
+    partialRootPath =
+    emailTemplateRootPath =
+    emailLayoutRootPath =
+}

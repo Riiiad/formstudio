@@ -1,0 +1,11 @@
+/ai-training-ground export-ignore
+/Build export-ignore
+/Tests export-ignore
+/core-13 export-ignore
+/core-14 export-ignore
+/sqlite-databases export-ignore
+/.claude export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/PHASE_PLAN.md export-ignore

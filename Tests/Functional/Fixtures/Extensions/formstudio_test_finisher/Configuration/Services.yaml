@@ -1,0 +1,5 @@
+services:
+  Rzt\Formstudio\Tests\Functional\Fixtures\Finisher\ExampleCustomFinisher:
+    autowire: true
+    public: true
+    tags: ['formstudio.finisher']

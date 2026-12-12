@@ -1,0 +1,6 @@
+<f:layout name="SystemEmail" />
+<f:section name="Title">{headline -> f:format.raw()}</f:section>
+<f:section name="Main">{introduction -> f:format.raw()}
+
+<f:if condition="{fields}"><f:then><f:for each="{fields}" as="field">{field.label -> f:format.raw()} ({field.name -> f:format.raw()}): {field.value -> f:format.raw()}
+</f:for></f:then><f:else>{content -> f:format.raw()}</f:else></f:if></f:section>

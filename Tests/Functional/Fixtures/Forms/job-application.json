@@ -1,0 +1,96 @@
+{
+  "_source": "Generated from the 'job_application' template in Build/src/utils/formTemplates.ts (node ids stripped, finishers reduced to the database finisher without encryption so the stored payload is directly assertable). Keep in sync when the template changes.",
+  "title": "Job Application Form",
+  "identifier": "job-application",
+  "schema": [
+    {
+      "$formkit": "multi-step",
+      "name": "application_steps",
+      "label": "Application Steps",
+      "showConfirmationStep": true,
+      "children": [
+        {
+          "$formkit": "step",
+          "name": "personal_info",
+          "label": "Personal Details",
+          "children": [
+            {
+              "$formkit": "text",
+              "name": "applicant_name",
+              "label": "Full Name",
+              "validation": "required"
+            },
+            {
+              "$formkit": "email",
+              "name": "applicant_email",
+              "label": "Email Address",
+              "validation": "required|email"
+            },
+            {
+              "$formkit": "tel",
+              "name": "applicant_phone",
+              "label": "Phone Number",
+              "validation": "required"
+            }
+          ]
+        },
+        {
+          "$formkit": "step",
+          "name": "role_documents",
+          "label": "Role & CV",
+          "children": [
+            {
+              "$formkit": "select",
+              "name": "position",
+              "label": "Position Applying For",
+              "options": [
+                {
+                  "label": "Frontend Engineer",
+                  "value": "frontend"
+                },
+                {
+                  "label": "Backend / TYPO3 Engineer",
+                  "value": "backend"
+                },
+                {
+                  "label": "UX / Product Designer",
+                  "value": "design"
+                },
+                {
+                  "label": "Project Manager",
+                  "value": "pm"
+                }
+              ],
+              "validation": "required"
+            },
+            {
+              "$formkit": "date",
+              "name": "earliest_start_date",
+              "label": "Earliest Start Date"
+            },
+            {
+              "$formkit": "file",
+              "name": "resume_pdf",
+              "label": "Resume / CV (PDF)",
+              "validation": "mime:application/pdf"
+            },
+            {
+              "$formkit": "textarea",
+              "name": "cover_note",
+              "label": "Short Cover Note",
+              "placeholder": "Tell us why you would love to join..."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finishers": [
+    {
+      "type": "database",
+      "retentionDays": 180,
+      "storagePid": "",
+      "encryptPayload": false
+    }
+  ]
+}

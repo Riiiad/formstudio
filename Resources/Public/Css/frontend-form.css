@@ -1,0 +1,1057 @@
+/**
+ * FormKit Modern Accessible Frontend & Backend Theme
+ * WCAG 2.2 AA / EAA Compliant
+ */
+
+/* ==========================================================================
+   Preview surface tokens (Phase 3). Defaults are the original light-mode
+   literals, so the public frontend renders exactly as before. Dark values
+   are applied only inside the backend builder (see end of file).
+   ========================================================================== */
+:root {
+  --fk-text: #1f2937;
+  --fk-text-strong: #111827;
+  --fk-text-heading: #0f172a;
+  --fk-text-dt: #334155;
+  --fk-text-tab: #475569;
+  --fk-text-help: #4b5563;
+  --fk-text-secondary: #374151;
+  --fk-pv-text-muted: #6b7280;
+  --fk-error: #dc2626;
+  --fk-error-text: #991b1b;
+  --fk-error-bg: #fef2f2;
+  --fk-success: #059669;
+  --fk-success-text: #065f46;
+  --fk-success-bg: #ecfdf5;
+  --fk-success-badge-bg: #d1fae5;
+  --fk-badge-error: #ef4444;
+  --fk-badge-valid: #10b981;
+  --fk-pv-accent: #1d4ed8;
+  --fk-accent-hover: #1e40af;
+  --fk-focus: #2563eb;
+  --fk-focus-alt: #0f172a;
+  --fk-surface: #ffffff;
+  --fk-pv-input-bg: #ffffff;
+  --fk-on-accent: #ffffff;
+  --fk-surface-muted: #f9fafb;
+  --fk-surface-hover: #f3f4f6;
+  --fk-surface-fieldset: #fafafa;
+  --fk-surface-badge: #e5e7eb;
+  --fk-surface-tinted: #f8fafc;
+  --fk-surface-tabs: #f1f5f9;
+  --fk-tab-hover-bg: rgba(255, 255, 255, 0.65);
+  --fk-pv-border: #d1d5db;
+  --fk-border-strong: #6b7280;
+  --fk-border-box: #4b5563;
+  --fk-border-dashed: #9ca3af;
+  --fk-border-faint: #e2e8f0;
+  --fk-border-tabs: #e5e7eb;
+  --fk-border-muted: #94a3b8;
+  --fk-border-control: #cbd5e1;
+}
+
+.tx-formstudio-frontend-mount,
+.tx-formstudio-container {
+  max-width: 48rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fk-text);
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.tx-formstudio-frontend-mount *,
+.tx-formstudio-container * {
+  box-sizing: border-box;
+}
+
+/* Form Shell & Vertical Rhythm */
+.tx-formstudio-container .formkit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.tx-formstudio-container .formkit-outer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+}
+
+/* Labels & Legends */
+.tx-formstudio-container .formkit-label,
+.tx-formstudio-container .formkit-legend {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fk-text-strong);
+  margin-bottom: 0.25rem;
+}
+
+.tx-formstudio-container .formkit-legend {
+  font-size: 1.05rem;
+  padding: 0 0.5rem;
+  font-weight: 700;
+}
+
+/* Text Inputs, Textarea & Select */
+.tx-formstudio-container input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="hidden"]),
+.tx-formstudio-container textarea.formkit-input,
+.tx-formstudio-container select.formkit-input {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--fk-text-strong);
+  background-color: var(--fk-pv-input-bg);
+  border: 1.5px solid var(--fk-border-strong);
+  border-radius: 0.375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tx-formstudio-container textarea.formkit-input {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.tx-formstudio-container select.formkit-input {
+  appearance: auto;
+  cursor: pointer;
+  background-color: var(--fk-pv-input-bg);
+}
+
+/* Accessible Focus Ring (WCAG 2.2 SC 2.4.11 / SC 2.4.13) */
+.tx-formstudio-container input:focus-visible,
+.tx-formstudio-container textarea:focus-visible,
+.tx-formstudio-container select:focus-visible,
+.tx-formstudio-container button:focus-visible {
+  outline: 3px solid var(--fk-focus);
+  outline-offset: 2px;
+  border-color: var(--fk-pv-accent);
+}
+
+/* Checkbox & Radio Single / Consent */
+.tx-formstudio-container .formkit-outer[data-type="checkbox"]:not([data-multiple="true"]) .formkit-wrapper,
+.tx-formstudio-container .formkit-outer[data-type="radio"]:not([data-multiple="true"]) .formkit-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="checkbox"] input[type="checkbox"],
+.tx-formstudio-container .formkit-outer[data-type="radio"] input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  accent-color: var(--fk-pv-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="checkbox"] .formkit-label,
+.tx-formstudio-container .formkit-outer[data-type="radio"] .formkit-label {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--fk-text);
+  cursor: pointer;
+  margin-bottom: 0;
+  user-select: none;
+}
+
+/* Checkbox & Radio Multiple Options */
+.tx-formstudio-container .formkit-options {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tx-formstudio-container .formkit-option {
+  display: flex;
+  align-items: center;
+}
+
+.tx-formstudio-container .formkit-option .formkit-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.tx-formstudio-container .formkit-option input[type="checkbox"],
+.tx-formstudio-container .formkit-option input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--fk-pv-accent);
+  cursor: pointer;
+}
+
+.tx-formstudio-container .formkit-option .formkit-label {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+/* File Upload */
+.tx-formstudio-container .formkit-outer[data-type="file"] input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--fk-text-secondary);
+  border: 1.5px dashed var(--fk-border-dashed);
+  border-radius: 0.375rem;
+  background-color: var(--fk-surface-muted);
+  cursor: pointer;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="file"] input[type="file"]::file-selector-button {
+  padding: 0.4rem 0.85rem;
+  margin-right: 0.75rem;
+  border: 1px solid var(--fk-pv-border);
+  border-radius: 0.25rem;
+  background-color: var(--fk-pv-input-bg);
+  color: var(--fk-text-strong);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="file"] input[type="file"]::file-selector-button:hover {
+  background-color: var(--fk-surface-hover);
+}
+
+/* Fieldsets & Group Containers */
+.tx-formstudio-container fieldset.formkit-fieldset,
+.tx-formstudio-container fieldset.formkit-group-fieldset,
+.tx-formstudio-container .formkit-outer[data-type="group"] {
+  border: 1px solid var(--fk-pv-border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  background-color: var(--fk-surface-fieldset);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+/* Multi-step Plugin Wizard */
+.tx-formstudio-container .formkit-tabs {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  border-bottom: 2px solid var(--fk-border-tabs);
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.tx-formstudio-container .formkit-tab {
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--fk-pv-text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tx-formstudio-container .formkit-tab[data-active="true"] {
+  color: var(--fk-pv-accent);
+  border-bottom-color: var(--fk-pv-accent);
+}
+
+.tx-formstudio-container .formkit-step:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tx-formstudio-container .formkit-step[hidden] {
+  display: none !important;
+}
+
+.tx-formstudio-container .formkit-step-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Help Text */
+.tx-formstudio-container .formkit-help {
+  font-size: 0.8125rem;
+  color: var(--fk-text-help);
+  margin-top: 0.15rem;
+  line-height: 1.4;
+}
+
+/* Error Messages & Invalid States */
+.tx-formstudio-container .formkit-outer[data-invalid="true"] input:not([type="checkbox"]):not([type="radio"]),
+.tx-formstudio-container .formkit-outer[data-invalid="true"] textarea,
+.tx-formstudio-container .formkit-outer[data-invalid="true"] select {
+  border-color: var(--fk-error);
+  background-color: var(--fk-error-bg);
+}
+
+.tx-formstudio-container .formkit-messages {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+}
+
+.tx-formstudio-container .formkit-message {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fk-error);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Actions & Buttons */
+.tx-formstudio-container .formkit-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tx-formstudio-container [data-type="submit"] .formkit-input,
+.tx-formstudio-container button.formkit-input[type="submit"],
+.tx-formstudio-container .formkit-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fk-on-accent);
+  background-color: var(--fk-pv-accent);
+  border: 1px solid var(--fk-accent-hover);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.tx-formstudio-container [data-type="submit"] .formkit-input:hover,
+.tx-formstudio-container button.formkit-input[type="submit"]:hover,
+.tx-formstudio-container .formkit-actions button:hover {
+  background-color: var(--fk-accent-hover);
+}
+
+.tx-formstudio-container [data-type="submit"] .formkit-input:active,
+.tx-formstudio-container button.formkit-input[type="submit"]:active,
+.tx-formstudio-container .formkit-actions button:active {
+  transform: translateY(1px);
+}
+
+.tx-formstudio-container [data-type="submit"] .formkit-input:disabled,
+.tx-formstudio-container button.formkit-input[type="submit"]:disabled,
+.tx-formstudio-container .formkit-actions button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Submission Banners */
+.tx-formstudio-success-banner {
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--fk-success-bg);
+  border: 1.5px solid var(--fk-success);
+  color: var(--fk-success-text);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.tx-formstudio-success-banner:focus {
+  outline: 3px solid var(--fk-form-accent, var(--fk-success));
+  outline-offset: 2px;
+}
+
+.tx-formstudio-success-message {
+  margin: 0;
+}
+
+.tx-formstudio-success-message p:last-child {
+  margin-bottom: 0;
+}
+
+.tx-formstudio-download-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.tx-formstudio-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.375rem;
+  background-color: var(--fk-form-accent, var(--fk-success));
+  color: var(--fk-on-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.15s ease, transform 0.05s ease;
+}
+
+.tx-formstudio-download-btn:hover {
+  opacity: 0.92;
+  color: var(--fk-on-accent);
+  text-decoration: none;
+}
+
+.tx-formstudio-download-btn:focus-visible {
+  outline: 3px solid var(--fk-focus-alt);
+  outline-offset: 2px;
+}
+
+.tx-formstudio-error-banner {
+  padding: 1.1rem 1.4rem;
+  border-radius: 0.5rem;
+  background-color: var(--fk-error-bg);
+  border: 1.5px solid var(--fk-error);
+  color: var(--fk-error-text);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.tx-formstudio-error-banner p {
+  margin: 0;
+}
+
+.tx-formstudio-error-summary ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  font-weight: 500;
+  font-size: 0.925rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tx-formstudio-error-summary a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.tx-formstudio-error-summary a:focus-visible {
+  outline: 3px solid var(--fk-focus);
+  outline-offset: 2px;
+}
+
+/* Progressive enhancement (no-JS) helpers */
+.tx-formstudio-container input[type="hidden"] {
+  display: none;
+}
+
+.tx-formstudio-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.tx-formstudio-container .tx-formstudio-conditional-hint {
+  font-style: italic;
+  color: var(--fk-pv-text-muted);
+  margin: 0.15rem 0 0;
+}
+
+/* ALTCHA Proof-of-Work Anti-Bot Widget */
+.tx-formstudio-altcha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--fk-surface-muted);
+  border: 1.5px solid var(--fk-border-strong);
+  border-radius: 0.375rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tx-formstudio-altcha.is-verified {
+  border-color: var(--fk-success);
+  background-color: var(--fk-success-bg);
+}
+
+.tx-formstudio-altcha.is-error {
+  border-color: var(--fk-error);
+  background-color: var(--fk-error-bg);
+}
+
+.tx-formstudio-altcha-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  color: var(--fk-text-strong);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  flex: 1;
+}
+
+.tx-formstudio-altcha-btn:disabled {
+  cursor: wait;
+}
+
+.tx-formstudio-altcha-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--fk-border-box);
+  border-radius: 0.25rem;
+  background-color: var(--fk-pv-input-bg);
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.tx-formstudio-altcha.is-verified .tx-formstudio-altcha-box {
+  border-color: var(--fk-success);
+  background-color: var(--fk-success);
+  color: var(--fk-on-accent);
+}
+
+.tx-formstudio-altcha.is-error .tx-formstudio-altcha-box {
+  border-color: var(--fk-error);
+  background-color: var(--fk-error);
+  color: var(--fk-on-accent);
+}
+
+.tx-formstudio-altcha-spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--fk-pv-border);
+  border-top-color: var(--fk-pv-accent);
+  border-radius: 50%;
+  animation: fk-altcha-spin 0.7s linear infinite;
+}
+
+@keyframes fk-altcha-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tx-formstudio-altcha-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fk-text-secondary);
+  background-color: var(--fk-surface-badge);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+.tx-formstudio-altcha.is-verified .tx-formstudio-altcha-badge {
+  color: var(--fk-success-text);
+  background-color: var(--fk-success-badge-bg);
+}
+
+
+/* Multi-Step Confirmation / Review Summary */
+.tx-formstudio-confirmation-summary {
+  background: var(--fk-surface-tinted);
+  border: 1px solid var(--fk-border-faint);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.tx-formstudio-summary-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fk-text-heading);
+}
+
+.tx-formstudio-summary-list {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tx-formstudio-summary-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 35%) 1fr;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--fk-border-faint);
+}
+
+.tx-formstudio-summary-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tx-formstudio-summary-row dt {
+  font-weight: 600;
+  color: var(--fk-text-dt);
+  margin: 0;
+}
+
+.tx-formstudio-summary-row dd {
+  margin: 0;
+  color: var(--fk-text-heading);
+  word-break: break-word;
+}
+
+.tx-formstudio-ce-placeholder {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--fk-border-muted);
+  border-radius: 0.375rem;
+  background: var(--fk-surface-tinted);
+  color: var(--fk-text-tab);
+  font-size: 0.875rem;
+}
+
+/* FormKit Floating Labels Addon ([data-floating-label="true"]) */
+.tx-formstudio-container .formkit-outer[data-floating-label="true"] {
+  margin-top: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tx-formstudio-container [data-floating-label="true"] .formkit-inner {
+  position: relative;
+}
+
+.tx-formstudio-container [data-floating-label="true"] .formkit-label {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0 0.25rem;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--fk-pv-text-muted);
+  background: transparent;
+  pointer-events: none;
+  transition: top 0.2s ease-out, transform 0.2s ease-out, font-size 0.2s ease-out, color 0.2s ease-out;
+}
+
+.tx-formstudio-container [data-floating-label="true"][data-type="textarea"] .formkit-label {
+  top: 0.85rem;
+  transform: translateY(0);
+}
+
+.tx-formstudio-container [data-floating-label="true"] input:focus ~ .formkit-label,
+.tx-formstudio-container [data-floating-label="true"] textarea:focus ~ .formkit-label,
+.tx-formstudio-container [data-floating-label="true"]:not([data-empty="true"]) .formkit-label,
+.tx-formstudio-container [data-floating-label="true"][data-focused="true"] .formkit-label {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--fk-pv-accent);
+  background: var(--fk-surface);
+  z-index: 2;
+}
+
+.tx-formstudio-container [data-floating-label="true"] .formkit-input:not(:focus)::placeholder {
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.tx-formstudio-container [data-floating-label="true"] .formkit-input:focus::placeholder {
+  opacity: 1;
+  transition: opacity 0.2s ease-out;
+}
+
+/* ==========================================================================
+   Form-Wide Styling Presets (configured in Backend Styling Tab)
+   ========================================================================== */
+.tx-formstudio-container {
+  --fk-form-accent: var(--fk-pv-accent);
+}
+
+.tx-formstudio-container .formkit-actions button[type="submit"],
+.tx-formstudio-container button.formkit-input[type="submit"],
+.tx-formstudio-container .formkit-outer[data-type="submit"] button {
+  background-color: var(--fk-form-accent);
+  border-color: var(--fk-form-accent);
+}
+
+.tx-formstudio-container [data-floating-label="true"] input:focus ~ .formkit-label,
+.tx-formstudio-container [data-floating-label="true"] textarea:focus ~ .formkit-label,
+.tx-formstudio-container [data-floating-label="true"]:not([data-empty="true"]) .formkit-label,
+.tx-formstudio-container [data-floating-label="true"][data-focused="true"] .formkit-label {
+  color: var(--fk-form-accent);
+}
+
+.tx-formstudio-container input[type="checkbox"],
+.tx-formstudio-container input[type="radio"] {
+  accent-color: var(--fk-form-accent);
+}
+
+/* Container Surface */
+.tx-formstudio-container[data-fk-surface="card"] {
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-pv-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.tx-formstudio-container[data-fk-surface="tinted"] {
+  background: var(--fk-surface-tinted);
+  border: 1px solid var(--fk-border-faint);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+/* Field Density */
+.tx-formstudio-container[data-fk-density="compact"] .formkit-outer {
+  margin-bottom: 0.65rem;
+}
+.tx-formstudio-container[data-fk-density="compact"] .formkit-input:not([type="checkbox"]):not([type="radio"]) {
+  padding: 0.35rem 0.6rem;
+}
+
+.tx-formstudio-container[data-fk-density="spacious"] .formkit-outer {
+  margin-bottom: 1.6rem;
+}
+.tx-formstudio-container[data-fk-density="spacious"] .formkit-input:not([type="checkbox"]):not([type="radio"]) {
+  padding: 0.75rem 0.9rem;
+}
+
+/* Corner Radius */
+.tx-formstudio-container[data-fk-radius="sharp"] .formkit-input,
+.tx-formstudio-container[data-fk-radius="sharp"] button {
+  border-radius: 0;
+}
+
+.tx-formstudio-container[data-fk-radius="pill"] .formkit-input:not([type="checkbox"]):not([type="radio"]),
+.tx-formstudio-container[data-fk-radius="pill"] button {
+  border-radius: 12px;
+}
+
+/* Horizontal 2-Column Label / Input Layout (desktop) */
+@media (min-width: 768px) {
+  .tx-formstudio-container[data-fk-layout="horizontal"] .formkit-outer:not([data-type="checkbox"]):not([data-type="submit"]):not([data-type="reset"]):not([data-type="multi-step"]):not([data-type="step"]):not([data-type="group"]):not([data-floating-label="true"]) .formkit-wrapper {
+    display: grid;
+    grid-template-columns: minmax(150px, 32%) 1fr;
+    gap: 0.5rem 1rem;
+    align-items: center;
+  }
+}
+
+/* Submit Button Alignment */
+.tx-formstudio-container[data-fk-submit-align="full"] .formkit-actions,
+.tx-formstudio-container[data-fk-submit-align="full"] .formkit-actions .formkit-input,
+.tx-formstudio-container[data-fk-submit-align="full"] .formkit-actions button {
+  width: 100%;
+}
+
+.tx-formstudio-container[data-fk-submit-align="right"] .formkit-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   FormKit Multi-Step Wizard Styling (Modern Soft Theme)
+   ========================================================================== */
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] {
+  margin-bottom: 1.25rem;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > .formkit-wrapper {
+  max-width: none;
+  width: 100%;
+  box-shadow: none;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > .formkit-wrapper > .formkit-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: var(--fk-surface-tabs);
+  border: 1px solid var(--fk-border-faint);
+  border-radius: 10px;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > .formkit-wrapper > .formkit-tabs .formkit-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 110px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.9rem;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fk-text-tab);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > .formkit-wrapper > .formkit-tabs .formkit-tab:hover:not([data-active="true"]) {
+  background: var(--fk-tab-hover-bg);
+  color: var(--fk-text-heading);
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > .formkit-wrapper > .formkit-tabs .formkit-tab[data-active="true"] {
+  background: var(--fk-surface);
+  color: var(--fk-form-accent, var(--fk-pv-accent));
+  border-color: color-mix(in srgb, var(--fk-form-accent, var(--fk-pv-accent)) 30%, var(--fk-border-faint));
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  font-weight: 700;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--fk-badge-error);
+  color: var(--fk-on-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-tab[data-valid="true"] .formkit-badge {
+  background: var(--fk-badge-valid);
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-badge .formkit-icon {
+  width: 0.7rem;
+  height: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-badge .formkit-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Progress-bar variant ([data-tab-style="progress"]) */
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > [data-tab-style="progress"] > .formkit-tabs {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0 2rem;
+  justify-content: space-between;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > [data-tab-style="progress"] > .formkit-tabs > .formkit-tab {
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.25rem;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > [data-tab-style="progress"] > .formkit-tabs > .formkit-tab::before {
+  content: "";
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  border: 3px solid var(--fk-border-control);
+  background: var(--fk-surface);
+  z-index: 2;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > [data-tab-style="progress"] > .formkit-tabs > .formkit-tab[data-active="true"]::before {
+  border-color: var(--fk-form-accent, var(--fk-pv-accent));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--fk-form-accent, var(--fk-pv-accent)) 18%, transparent);
+}
+
+/* Step Body Card */
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] > .formkit-wrapper > .formkit-steps {
+  margin-top: 0.85rem;
+  padding: 1.35rem 1.5rem;
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-border-faint);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fk-surface-tabs);
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-actions .formkit-outer {
+  margin-bottom: 0;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-next {
+  margin-left: auto;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-previous button,
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-previous .formkit-input {
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid var(--fk-border-control);
+  background: var(--fk-surface);
+  color: var(--fk-text-dt);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-previous button:hover,
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-previous .formkit-input:hover {
+  background: var(--fk-surface-tinted);
+  border-color: var(--fk-border-muted);
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-next button,
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-next .formkit-input {
+  padding: 0.55rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--fk-form-accent, var(--fk-pv-accent));
+  background: var(--fk-form-accent, var(--fk-pv-accent));
+  color: var(--fk-on-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-next button:hover,
+.tx-formstudio-container .formkit-outer[data-type="multi-step"] .formkit-step-next .formkit-input:hover {
+  opacity: 0.92;
+}
+
+/* === Phase 3: Backend dark mode for preview surfaces === */
+/* TYPO3 backend marks the color scheme on <html data-color-scheme="light|dark|auto">
+   (core: backend/Resources/Public/JavaScript/user-settings-manager.js). "auto" follows
+   prefers-color-scheme. Only the backend builder root gets these overrides; the public
+   frontend keeps the light defaults above. */
+[data-color-scheme="dark"] .formstudio-builder-root {
+  --fk-text: #e5e7eb;
+  --fk-text-strong: #f9fafb;
+  --fk-text-heading: #f3f4f6;
+  --fk-text-dt: #d1d5db;
+  --fk-text-tab: #cbd5e1;
+  --fk-text-help: #b4bcc8;
+  --fk-text-secondary: #d1d5db;
+  --fk-pv-text-muted: #9ca3af;
+  --fk-error: #f87171;
+  --fk-error-text: #fecaca;
+  --fk-error-bg: #3b1518;
+  --fk-success: #34d399;
+  --fk-success-text: #a7f3d0;
+  --fk-success-bg: #0f2d22;
+  --fk-success-badge-bg: #14412f;
+  --fk-badge-error: #f87171;
+  --fk-badge-valid: #34d399;
+  --fk-pv-accent: #60a5fa;
+  --fk-accent-hover: #93c5fd;
+  --fk-focus: #60a5fa;
+  --fk-focus-alt: #f3f4f6;
+  --fk-surface: #262626;
+  --fk-pv-input-bg: #1a1a1a;
+  --fk-on-accent: #0b1020;
+  --fk-surface-muted: #2e2e2e;
+  --fk-surface-hover: #3a3a3a;
+  --fk-surface-fieldset: #202020;
+  --fk-surface-badge: #3a3a3a;
+  --fk-surface-tinted: #202020;
+  --fk-surface-tabs: #303030;
+  --fk-tab-hover-bg: rgba(255, 255, 255, 0.08);
+  --fk-pv-border: #374151;
+  --fk-border-strong: #9ca3af;
+  --fk-border-box: #9ca3af;
+  --fk-border-dashed: #7b8494;
+  --fk-border-faint: #374151;
+  --fk-border-tabs: #4b5563;
+  --fk-border-muted: #6b7280;
+  --fk-border-control: #7b8494;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-color-scheme="auto"] .formstudio-builder-root,
+  :root:not([data-color-scheme]) .formstudio-builder-root {
+    --fk-text: #e5e7eb;
+    --fk-text-strong: #f9fafb;
+    --fk-text-heading: #f3f4f6;
+    --fk-text-dt: #d1d5db;
+    --fk-text-tab: #cbd5e1;
+    --fk-text-help: #b4bcc8;
+    --fk-text-secondary: #d1d5db;
+    --fk-pv-text-muted: #9ca3af;
+    --fk-error: #f87171;
+    --fk-error-text: #fecaca;
+    --fk-error-bg: #3b1518;
+    --fk-success: #34d399;
+    --fk-success-text: #a7f3d0;
+    --fk-success-bg: #0f2d22;
+    --fk-success-badge-bg: #14412f;
+    --fk-badge-error: #f87171;
+    --fk-badge-valid: #34d399;
+    --fk-pv-accent: #60a5fa;
+    --fk-accent-hover: #93c5fd;
+    --fk-focus: #60a5fa;
+    --fk-focus-alt: #f3f4f6;
+    --fk-surface: #262626;
+    --fk-pv-input-bg: #1a1a1a;
+    --fk-on-accent: #0b1020;
+    --fk-surface-muted: #2e2e2e;
+    --fk-surface-hover: #3a3a3a;
+    --fk-surface-fieldset: #202020;
+    --fk-surface-badge: #3a3a3a;
+    --fk-surface-tinted: #202020;
+    --fk-surface-tabs: #303030;
+    --fk-tab-hover-bg: rgba(255, 255, 255, 0.08);
+    --fk-pv-border: #374151;
+    --fk-border-strong: #9ca3af;
+    --fk-border-box: #9ca3af;
+    --fk-border-dashed: #7b8494;
+    --fk-border-faint: #374151;
+    --fk-border-tabs: #4b5563;
+    --fk-border-muted: #6b7280;
+    --fk-border-control: #7b8494;
+  }
+}

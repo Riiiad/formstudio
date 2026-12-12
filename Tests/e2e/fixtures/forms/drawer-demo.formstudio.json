@@ -1,0 +1,39 @@
+{
+  "title": "E2E Drawer Demo",
+  "identifier": "e2e-drawer-demo",
+  "schema": [
+    {
+      "id": "dd_wizard",
+      "$formkit": "multi-step",
+      "name": "wizard",
+      "children": [
+        {
+          "id": "dd_step_person",
+          "$formkit": "step",
+          "name": "person",
+          "label": "Personal information",
+          "children": [
+            { "id": "dd_full_name", "$formkit": "text", "name": "full_name", "label": "Full name", "validation": "required" },
+            { "id": "dd_email", "$formkit": "email", "name": "email_address", "label": "Email address", "validation": "required|email" }
+          ]
+        },
+        {
+          "id": "dd_step_request",
+          "$formkit": "step",
+          "name": "request",
+          "label": "Your request",
+          "children": [
+            { "id": "dd_topic", "$formkit": "text", "name": "topic", "label": "Topic" },
+            { "id": "dd_message", "$formkit": "textarea", "name": "note", "label": "Your note" },
+            { "id": "dd_attachment", "$formkit": "file", "name": "attachment", "label": "Attachment" },
+            { "id": "dd_consent", "$formkit": "checkbox", "name": "consent", "label": "I agree" }
+          ]
+        }
+      ]
+    }
+  ],
+  "finishers": [
+    { "type": "database", "retentionDays": 0, "storagePid": "", "encryptPayload": false, "disableIpLog": true }
+  ],
+  "styling": {}
+}

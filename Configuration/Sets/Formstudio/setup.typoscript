@@ -1,0 +1,46 @@
+tt_content.formstudio_form = FLUIDTEMPLATE
+tt_content.formstudio_form {
+    templateName = FormstudioForm
+    templateRootPaths {
+        0 = EXT:formstudio/Resources/Private/Templates/ContentElements/
+        10 = {$formstudio.templates.templateRootPath}
+    }
+    layoutRootPaths {
+        10 = {$formstudio.templates.layoutRootPath}
+    }
+    partialRootPaths {
+        10 = {$formstudio.templates.partialRootPath}
+    }
+    dataProcessing {
+        10 = Rzt\Formstudio\DataProcessing\FormstudioSchemaProcessor
+        10 {
+            as = formstudioConfig
+        }
+    }
+}
+
+[traverse(request.getQueryParams(), 'formstudio_state') != '' || traverse(request.getQueryParams(), 'formstudio_result') != '']
+tt_content.formstudio_form = COA_INT
+tt_content.formstudio_form {
+    10 = FLUIDTEMPLATE
+    10 {
+        templateName = FormstudioForm
+        templateRootPaths {
+            0 = EXT:formstudio/Resources/Private/Templates/ContentElements/
+            10 = {$formstudio.templates.templateRootPath}
+        }
+        layoutRootPaths {
+            10 = {$formstudio.templates.layoutRootPath}
+        }
+        partialRootPaths {
+            10 = {$formstudio.templates.partialRootPath}
+        }
+        dataProcessing {
+            10 = Rzt\Formstudio\DataProcessing\FormstudioSchemaProcessor
+            10 {
+                as = formstudioConfig
+            }
+        }
+    }
+}
+[END]

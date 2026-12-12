@@ -1,0 +1,158 @@
+{
+  "title": "E2E Long Form",
+  "identifier": "e2e-long-form",
+  "schema": [
+    {
+      "id": "lf_1",
+      "$formkit": "text",
+      "name": "field_1",
+      "label": "First name",
+      "validation": "required"
+    },
+    {
+      "id": "lf_2",
+      "$formkit": "text",
+      "name": "field_2",
+      "label": "Last name"
+    },
+    {
+      "id": "lf_3",
+      "$formkit": "email",
+      "name": "field_3",
+      "label": "Email address",
+      "validation": "required"
+    },
+    {
+      "id": "lf_4",
+      "$formkit": "text",
+      "name": "field_4",
+      "label": "Company"
+    },
+    {
+      "id": "lf_5",
+      "$formkit": "text",
+      "name": "field_5",
+      "label": "Street"
+    },
+    {
+      "id": "lf_6",
+      "$formkit": "text",
+      "name": "field_6",
+      "label": "ZIP"
+    },
+    {
+      "id": "lf_7",
+      "$formkit": "text",
+      "name": "field_7",
+      "label": "City"
+    },
+    {
+      "id": "lf_8",
+      "$formkit": "select",
+      "name": "field_8",
+      "label": "Country",
+      "options": [
+        {
+          "label": "Option A",
+          "value": "a"
+        },
+        {
+          "label": "Option B",
+          "value": "b"
+        }
+      ]
+    },
+    {
+      "id": "lf_9",
+      "$formkit": "textarea",
+      "name": "field_9",
+      "label": "Your message"
+    },
+    {
+      "id": "lf_10",
+      "$formkit": "text",
+      "name": "field_10",
+      "label": "Phone"
+    },
+    {
+      "id": "lf_11",
+      "$formkit": "text",
+      "name": "field_11",
+      "label": "Job title"
+    },
+    {
+      "id": "lf_12",
+      "$formkit": "select",
+      "name": "field_12",
+      "label": "Preferred contact",
+      "options": [
+        {
+          "label": "Option A",
+          "value": "a"
+        },
+        {
+          "label": "Option B",
+          "value": "b"
+        }
+      ]
+    },
+    {
+      "id": "lf_13",
+      "$formkit": "textarea",
+      "name": "field_13",
+      "label": "Additional notes"
+    },
+    {
+      "id": "lf_14",
+      "$formkit": "checkbox",
+      "name": "field_14",
+      "label": "I agree to the privacy policy"
+    },
+    {
+      "id": "lf_15",
+      "$formkit": "text",
+      "name": "field_15",
+      "label": "Website"
+    },
+    {
+      "id": "lf_16",
+      "$formkit": "text",
+      "name": "field_16",
+      "label": "Reference number"
+    },
+    {
+      "id": "lf_17",
+      "$formkit": "textarea",
+      "name": "field_17",
+      "label": "Project description"
+    },
+    {
+      "id": "lf_18",
+      "$formkit": "text",
+      "name": "field_18",
+      "label": "Budget"
+    },
+    {
+      "id": "lf_19",
+      "$formkit": "text",
+      "name": "field_19",
+      "label": "Deadline"
+    },
+    {
+      "id": "lf_20",
+      "$formkit": "checkbox",
+      "name": "field_20",
+      "label": "Send me a copy"
+    }
+  ],
+  "finishers": [
+    {
+      "type": "database",
+      "retentionDays": 0,
+      "storagePid": "",
+      "encryptPayload": false,
+      "disableIpLog": true
+    }
+  ],
+  "styling": {}
+}

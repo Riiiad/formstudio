@@ -1,0 +1,13 @@
+{
+	"name": "rzt/formstudio-test-finisher",
+	"type": "typo3-cms-extension",
+	"description": "Functional test fixture: registers a custom FormKit finisher via DI",
+	"require": {
+		"typo3/cms-core": "*"
+	},
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "formstudio_test_finisher"
+		}
+	}
+}
